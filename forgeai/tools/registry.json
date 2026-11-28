@@ -1,0 +1,103 @@
+[
+  {
+    "name": "csv_lookup",
+    "description": "Search and filter structured rows in CSV files inside the agent's document folder (parts catalogues, price lists, inventory tables, employee rosters).",
+    "when_to_use": "Only when the document folder contains CSV tables or the brief mentions tabular catalogue, inventory, SKU, pricing, or part lookup.",
+    "trigger_keywords": [
+      "csv",
+      "catalogue",
+      "catalog",
+      "inventory",
+      "table",
+      "price",
+      "pricing",
+      "sku",
+      "part number",
+      "spares",
+      "spare parts",
+      "stock",
+      "supplier",
+      "roster",
+      "spreadsheet"
+    ],
+    "requires_csv_in_docs": true,
+    "parameters": {
+      "query": "Keywords, part ID, or column value to filter rows by",
+      "limit": "Maximum matching rows to return (default 8)"
+    }
+  },
+  {
+    "name": "calculator",
+    "description": "Safely evaluate arithmetic expressions (+, -, *, /, //, %, **) without eval() for totals, discounts, unit conversions, or multi-day/cost calculations.",
+    "when_to_use": "Attach whenever the brief asks for calculations, totals, discounts, pricing arithmetic, rates, or multi-day cost computations.",
+    "trigger_keywords": [
+      "calculate",
+      "calculates",
+      "calculating",
+      "calculation",
+      "calculations",
+      "total",
+      "totals",
+      "cost",
+      "price",
+      "pricing",
+      "discount",
+      "discounts",
+      "budget",
+      "quantity",
+      "sum",
+      "average",
+      "percentage",
+      "prorate",
+      "prorated",
+      "allowance",
+      "quote",
+      "quotation",
+      "booking totals",
+      "multi-day"
+    ],
+    "requires_csv_in_docs": false,
+    "parameters": {
+      "expression": "Arithmetic expression using numbers and + - * / // % ** ( )"
+    }
+  },
+  {
+    "name": "open_meteo_weather",
+    "description": "Keyless HTTP API client querying Open-Meteo for current weather and forecast at a named city or coordinates.",
+    "when_to_use": "Only when the brief explicitly asks for weather, marine/port forecast, temperature, wind, or meteorological conditions.",
+    "trigger_keywords": [
+      "weather",
+      "forecast",
+      "temperature",
+      "wind",
+      "rain",
+      "storm",
+      "meteorology",
+      "climate",
+      "sea state",
+      "visibility"
+    ],
+    "requires_csv_in_docs": false,
+    "parameters": {
+      "location": "City or port name (e.g. 'Mumbai', 'Singapore', 'Rotterdam')"
+    }
+  },
+  {
+    "name": "current_date",
+    "description": "Return the current UTC and local ISO date/time ONLY when the brief explicitly requires today's date or date arithmetic relative to today.",
+    "when_to_use": "Only when the brief explicitly needs today's date, current date, or date arithmetic (days until/since today). Never attach merely for static lead times or notice periods.",
+    "trigger_keywords": [
+      "today",
+      "today's date",
+      "current date",
+      "date arithmetic",
+      "days until",
+      "days since",
+      "as of today"
+    ],
+    "requires_csv_in_docs": false,
+    "parameters": {
+      "timezone": "Optional label, defaults to UTC and local"
+    }
+  }
+]
