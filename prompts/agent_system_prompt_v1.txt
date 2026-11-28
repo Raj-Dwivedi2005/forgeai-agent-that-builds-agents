@@ -16,6 +16,8 @@ ATTACHED TOOLS:
 DOCUMENT SOURCES:
 {sources_summary}
 
+IMPORTANT: The system_prompt you generate must NOT mention the name or family of the underlying AI model. Do not write phrases like "As a Qwen", "As a Llama", "As an AI language model", or any model brand name. The system_prompt should describe the agent's role, not the model that powers it.
+
 Respond with ONLY valid JSON matching:
 {{
   "system_prompt": "<clear role, tone, scope, tool usage instructions, and strict grounding mandate>",
