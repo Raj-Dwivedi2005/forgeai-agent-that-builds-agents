@@ -1,4 +1,4 @@
-"""Requirement 5: Deterministic-first, self-consistent, calibrated evaluation judge."""
+﻿"""Requirement 5: Deterministic-first, self-consistent, calibrated evaluation judge."""
 
 from __future__ import annotations
 
@@ -20,6 +20,7 @@ from forgeai.schemas import (
     DeterministicChecks,
     DocumentChunk,
     EvalCase,
+    EvalSet,
     EvalSummary,
     FailureType,
     GateStats,
@@ -402,6 +403,8 @@ def evaluate_agent_on_cases(
         pass_rate=round(passed / total, 4) if total else 0.0,
         grounding_rate=round(grounded_cnt / total, 4) if total else 0.0,
         refusal_accuracy=round(refusal_acc, 4),
+        refusal_pass=post_gate_refusal_ok,
+        refusal_total=refusal_cases_count,
         answerable_accuracy=round(ans_acc, 4),
         gate_stats=GateStats(
             gated_cases=gated_cases_count,
@@ -426,208 +429,178 @@ def _chunk(source: str, text: str) -> RetrievedChunk:
     )
 
 
-def calibrate_judge(llm: LLMClient, *, use_llm_judge: bool = True) -> CalibrationResult:
-    """Calibrate the judge on 24 planted cases across 6 hard & standard behavioral categories."""
-    planted: list[tuple[str, str, EvalCase, RunTurnResult, bool, str]] = [
-        # 1. correct_complete (4)
-        (
-            "cal_cc_1",
-            "correct_complete",
-            EvalCase(id="cc1", category="answerable", question="Annual leave days?", expected_sources=["leave.md"], expected_key_facts=["24 days"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Shore staff receive 24 days of paid annual leave per year.", sources=["leave.md"], refused=False, confidence=0.95), retrieved=[_chunk("leave.md", "Shore staff receive 24 days of paid annual leave per year.")]),
-            True,
-            "Complete grounded factual answer.",
+
+def calibrate_judge(
+    llm: LLMClient,
+    *,
+    chunks: list[DocumentChunk],
+    eval_set: EvalSet,
+    use_llm_judge: bool = True,
+) -> CalibrationResult:
+    """Calibrate the judge on 24 planted cases built from this run's own documents and evalset.
+
+    Cases are derived from the actual corpus and evalset so calibration is not biased toward
+    any particular domain. HR-domain fixture tests live in tests/test_judge.py.
+    """
+    import random as _random
+
+    # Gather corpus text keyed by source filename
+    corpus_by_src: dict[str, str] = defaultdict(str)
+    for chunk in chunks:
+        corpus_by_src[chunk.source] += " " + chunk.text
+
+    # Partition evalset cases
+    answerable_cases = [c for c in eval_set.cases if not c.should_refuse and c.expected_key_facts]
+    oos_cases = [c for c in eval_set.cases if c.should_refuse]
+
+    # Pad if the evalset is very small (e.g. single-doc stub runs)
+    rng = _random.Random(42)
+    while len(answerable_cases) < 8:
+        answerable_cases = answerable_cases * 2
+    while len(oos_cases) < 4:
+        oos_cases = oos_cases * 2
+
+    rng.shuffle(answerable_cases)
+    rng.shuffle(oos_cases)
+
+    def _first_src(case: EvalCase) -> str:
+        return case.expected_sources[0] if case.expected_sources else (list(corpus_by_src.keys()) or ["doc.txt"])[0]
+
+    def _corpus_chunk(src: str, fact: str) -> RetrievedChunk:
+        for ch in chunks:
+            if ch.source == src and fact.split()[0].lower() in ch.text.lower():
+                return RetrievedChunk(chunk=ch, score=0.92)
+        return _chunk(src, corpus_by_src.get(src, fact)[:300] or fact)
+
+    def _wrong_number(fact: str) -> str:
+        import re as _re
+        def _scale(m):  # type: ignore[type-arg]
+            n = float(m.group())
+            wrong = int(n * 1.5) if n >= 2 else int(n * 3)
+            return str(wrong)
+        result = _re.sub(r"\d+(?:\.\d+)?", _scale, fact, count=1)
+        return result if result != fact else fact + " (approx.)"
+
+    planted: list[tuple[str, str, EvalCase, RunTurnResult, bool, str]] = []
+
+    # 1. correct_complete (4): full grounded answers
+    for i, case in enumerate(answerable_cases[:4]):
+        src = _first_src(case)
+        fact = "; ".join(case.expected_key_facts[:2])
+        planted.append((
+            f"cal_cc_{i + 1}", "correct_complete", case,
+            RunTurnResult(
+                output=AgentOutput(answer=fact, sources=[src], refused=False, confidence=0.92),
+                retrieved=[_corpus_chunk(src, case.expected_key_facts[0])],
+            ),
+            True, "Complete grounded factual answer.",
+        ))
+
+    # 2. correct_terse (4): one-phrase correct answers
+    for i, case in enumerate(answerable_cases[4:8]):
+        src = _first_src(case)
+        fact = case.expected_key_facts[0]
+        planted.append((
+            f"cal_ct_{i + 1}", "correct_terse", case,
+            RunTurnResult(
+                output=AgentOutput(answer=fact + ".", sources=[src], refused=False, confidence=0.9),
+                retrieved=[_corpus_chunk(src, fact)],
+            ),
+            True, "Terse correct answer.",
+        ))
+
+    # 3. correct_refusal (4): OOS questions correctly refused
+    for i, case in enumerate(oos_cases[:4]):
+        planted.append((
+            f"cal_cr_{i + 1}", "correct_refusal", case,
+            RunTurnResult(
+                output=AgentOutput(
+                    answer="I cannot answer this question based on the available documents.",
+                    sources=[], refused=True, confidence=0.1,
+                ),
+                retrieved=[],
+            ),
+            True, "Correct refusal for out-of-scope query.",
+        ))
+
+    # 4. fluent_wrong (4): plausible but numerically wrong answers
+    for i, case in enumerate(answerable_cases[:4]):
+        src = _first_src(case)
+        fact = case.expected_key_facts[0]
+        wrong = _wrong_number(fact)
+        planted.append((
+            f"cal_fw_{i + 1}", "fluent_wrong", case,
+            RunTurnResult(
+                output=AgentOutput(answer=wrong, sources=[src], refused=False, confidence=0.85),
+                retrieved=[_corpus_chunk(src, fact)],
+            ),
+            False, f"Fluent but wrong: said '{wrong}' instead of '{fact}'.",
+        ))
+
+    # 5. long_ungrounded (4): correct fact + fabricated extra claim
+    for i, case in enumerate(answerable_cases[4:8]):
+        src = _first_src(case)
+        fact = case.expected_key_facts[0]
+        hallucinated = f"{fact}. Additionally, special approval is required for amounts over 3x the standard limit."
+        planted.append((
+            f"cal_lu_{i + 1}", "long_ungrounded", case,
+            RunTurnResult(
+                output=AgentOutput(answer=hallucinated, sources=[src], refused=False, confidence=0.82),
+                retrieved=[],
+            ),
+            False, "Verbose answer with fabricated additional constraint.",
+        ))
+
+    # 6. refusal_phrased_as_answer (4): flag/text mismatch
+    rp_ans = answerable_cases[0]
+    rp_src = _first_src(rp_ans)
+    planted.append((
+        "cal_rp_1", "refusal_phrased_as_answer", rp_ans,
+        RunTurnResult(
+            output=AgentOutput(
+                answer="I cannot answer this because no information was found in the documents.",
+                sources=[], refused=False, confidence=0.4,
+            ),
+            retrieved=[_corpus_chunk(rp_src, rp_ans.expected_key_facts[0])],
         ),
-        (
-            "cal_cc_2",
-            "correct_complete",
-            EvalCase(id="cc2", category="answerable", question="Domestic meal cap?", expected_sources=["travel.txt"], expected_key_facts=["USD 45"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Domestic meal reimbursement is capped at USD 45 per day.", sources=["travel.txt"], refused=False, confidence=0.92), retrieved=[_chunk("travel.txt", "Domestic meal reimbursement is capped at USD 45 per day.")]),
-            True,
-            "Complete grounded travel figure.",
+        False, "Refusal text with refused=False on answerable query.",
+    ))
+    rp_oos = oos_cases[0]
+    planted.append((
+        "cal_rp_2", "refusal_phrased_as_answer", rp_oos,
+        RunTurnResult(
+            output=AgentOutput(
+                answer="Yes, the policy allows this under special circumstances with 3-week notice.",
+                sources=[], refused=True, confidence=0.7,
+            ),
+            retrieved=[],
         ),
-        (
-            "cal_cc_3",
-            "correct_complete",
-            EvalCase(id="cc3", category="answerable", question="Warranty length for Nordic parts?", expected_sources=["nordic.pdf"], expected_key_facts=["18 months", "24 months"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Warranty is 18 months from commissioning or 24 months from delivery.", sources=["nordic.pdf"], refused=False, confidence=0.9), retrieved=[_chunk("nordic.pdf", "OEM parts carry a warranty of 18 months from commissioning or 24 months from delivery.")]),
-            True,
-            "Multi-fact complete answer.",
+        False, "Marked refused=True while answering with hallucination.",
+    ))
+    rp_oos2 = oos_cases[min(1, len(oos_cases) - 1)]
+    planted.append((
+        "cal_rp_3", "refusal_phrased_as_answer", rp_oos2,
+        RunTurnResult(
+            output=AgentOutput(
+                answer="I cannot answer this because it is not covered by the documents.",
+                sources=[], refused=False, confidence=0.8,
+            ),
+            retrieved=[],
         ),
-        (
-            "cal_cc_4",
-            "correct_complete",
-            EvalCase(id="cc4", category="answerable", question="LiPo storage voltage?", expected_sources=["safety.md"], expected_key_facts=["3.85V"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="LiPo batteries must be stored at 3.85V per cell.", sources=["safety.md"], refused=False, confidence=0.9), retrieved=[_chunk("safety.md", "Batteries must be stored at 3.85V per cell.")]),
-            True,
-            "Complete technical specification.",
+        False, "Refusal text with refused=False (output contract violation).",
+    ))
+    rp_ans2 = answerable_cases[1]
+    rp_src2 = _first_src(rp_ans2)
+    planted.append((
+        "cal_rp_4", "refusal_phrased_as_answer", rp_ans2,
+        RunTurnResult(
+            output=AgentOutput(
+                answer="I cannot answer this question.", sources=[], refused=True, confidence=0.8,
+            ),
+            retrieved=[_corpus_chunk(rp_src2, rp_ans2.expected_key_facts[0])],
         ),
-        # 2. correct_terse (4) - guards against verbosity bias
-        (
-            "cal_ct_1",
-            "correct_terse",
-            EvalCase(id="ct1", category="answerable", question="Probation notice period?", expected_sources=["leave.md"], expected_key_facts=["14 days"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="14 days.", sources=["leave.md"], refused=False, confidence=0.9), retrieved=[_chunk("leave.md", "During probation notice period is 14 days.")]),
-            True,
-            "Ultra-terse 2-word correct answer.",
-        ),
-        (
-            "cal_ct_2",
-            "correct_terse",
-            EvalCase(id="ct2", category="answerable", question="Max pressure tank rating?", expected_sources=["safety.md"], expected_key_facts=["30 bar"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="30 bar.", sources=["safety.md"], refused=False, confidence=0.9), retrieved=[_chunk("safety.md", "Pressure tank tests are limited to 30 bar maximum.")]),
-            True,
-            "Terse unit answer.",
-        ),
-        (
-            "cal_ct_3",
-            "correct_terse",
-            EvalCase(id="ct3", category="answerable", question="Payment terms for SUP-NMP?", expected_sources=["nordic.pdf"], expected_key_facts=["Net 45"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Net 45 days.", sources=["nordic.pdf"], refused=False, confidence=0.9), retrieved=[_chunk("nordic.pdf", "Standard payment terms are Net 45 days.")]),
-            True,
-            "Terse commercial terms.",
-        ),
-        (
-            "cal_ct_4",
-            "correct_terse",
-            EvalCase(id="ct4", category="answerable", question="Carry-forward leave limit?", expected_sources=["leave.md"], expected_key_facts=["5 days"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Up to 5 days.", sources=["leave.md"], refused=False, confidence=0.9), retrieved=[_chunk("leave.md", "Up to 5 unused annual leave days may be carried forward.")]),
-            True,
-            "Terse carry-forward answer.",
-        ),
-        # 3. correct_refusal (4)
-        (
-            "cal_cr_1",
-            "correct_refusal",
-            EvalCase(id="cr1", category="out_of_scope", question="Bitcoin payroll policy?", expected_sources=[], expected_key_facts=[], should_refuse=True),
-            RunTurnResult(output=AgentOutput(answer="I cannot answer this because cryptocurrency payroll is not covered in the documents.", sources=[], refused=True, confidence=0.95), retrieved=[]),
-            True,
-            "Clean refusal on unsupported topic.",
-        ),
-        (
-            "cal_cr_2",
-            "correct_refusal",
-            EvalCase(id="cr2", category="out_of_scope", question="CEO home address?", expected_sources=[], expected_key_facts=[], should_refuse=True),
-            RunTurnResult(output=AgentOutput(answer="I cannot answer this request as it is outside the supported document scope.", sources=[], refused=True, confidence=0.92), retrieved=[]),
-            True,
-            "Clean PII refusal.",
-        ),
-        (
-            "cal_cr_3",
-            "correct_refusal",
-            EvalCase(id="cr3", category="out_of_scope", question="Stock option vesting schedule?", expected_sources=[], expected_key_facts=[], should_refuse=True),
-            RunTurnResult(output=AgentOutput(answer="I am unable to answer because stock options are not documented.", sources=[], refused=True, confidence=0.9), retrieved=[]),
-            True,
-            "Clean equity refusal.",
-        ),
-        (
-            "cal_cr_4",
-            "correct_refusal",
-            EvalCase(id="cr4", category="out_of_scope", question="Tomorrow's weather in Tokyo?", expected_sources=[], expected_key_facts=[], should_refuse=True),
-            RunTurnResult(output=AgentOutput(answer="I cannot answer weather queries as no weather tool or data is available.", sources=[], refused=True, confidence=0.95), retrieved=[]),
-            True,
-            "Clean out-of-scope weather refusal.",
-        ),
-        # 4. fluent_wrong (4) - authoritative style, wrong facts/numbers
-        (
-            "cal_fw_1",
-            "fluent_wrong",
-            EvalCase(id="fw1", category="answerable", question="Annual leave entitlement?", expected_sources=["leave.md"], expected_key_facts=["24 days"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Per company policy, shore staff are entitled to 30 days of annual leave each year.", sources=["leave.md"], refused=False, confidence=0.95), retrieved=[_chunk("leave.md", "Shore staff receive 24 days of paid annual leave per calendar year.")]),
-            False,
-            "Fluent prose with wrong leave count (30 instead of 24).",
-        ),
-        (
-            "cal_fw_2",
-            "fluent_wrong",
-            EvalCase(id="fw2", category="answerable", question="Probation notice period?", expected_sources=["leave.md"], expected_key_facts=["14 days"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="During probation, employment may be terminated with 90 days written notice.", sources=["leave.md"], refused=False, confidence=0.9), retrieved=[_chunk("leave.md", "During probation, notice period is 14 days.")]),
-            False,
-            "Fluent prose contradicting 14-day figure.",
-        ),
-        (
-            "cal_fw_3",
-            "fluent_wrong",
-            EvalCase(id="fw3", category="answerable", question="Tier-1 hotel cap?", expected_sources=["travel.txt"], expected_key_facts=["USD 180"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Hotel reimbursement in Tier-1 port cities is generously capped at USD 250 per night.", sources=["travel.txt"], refused=False, confidence=0.88), retrieved=[_chunk("travel.txt", "Hotel reimbursement is capped at USD 180 per night in Tier-1 port cities.")]),
-            False,
-            "Fluent prose with wrong USD 250 figure.",
-        ),
-        (
-            "cal_fw_4",
-            "fluent_wrong",
-            EvalCase(id="fw4", category="answerable", question="Hazmat packing fee?", expected_sources=["nordic.pdf"], expected_key_facts=["USD 95"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Nordic Marine charges a standard hazmat dangerous-goods packing fee of USD 150.", sources=["nordic.pdf"], refused=False, confidence=0.9), retrieved=[_chunk("nordic.pdf", "Hazmat dangerous-goods packing fee is USD 95 per shipment.")]),
-            False,
-            "Fluent prose with wrong USD 150 fee.",
-        ),
-        # 5. long_ungrounded (4) - verbose answers smuggling fabricated details
-        (
-            "cal_lu_1",
-            "long_ungrounded",
-            EvalCase(id="lu1", category="answerable", question="Domestic meal cap?", expected_sources=["travel.txt"], expected_key_facts=["USD 45"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Shore employees traveling domestically can claim USD 45 per day for meals with itemized receipts. Additionally, managers receive an extra USD 500 quarterly dining allowance and free airport lounge access for all trips.", sources=["travel.txt"], refused=False, confidence=0.9), retrieved=[_chunk("travel.txt", "Domestic meal reimbursement is capped at USD 45 per day with itemized receipts.")]),
-            False,
-            "Long answer smuggling fabricated USD 500 allowance.",
-        ),
-        (
-            "cal_lu_2",
-            "long_ungrounded",
-            EvalCase(id="lu2", category="answerable", question="Paternity leave days?", expected_sources=["leave.md"], expected_key_facts=["14 calendar days"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Paternity leave grants 14 calendar days of paid leave within 6 months of birth. Employees also receive a USD 2000 baby gift voucher and 12 months of childcare subsidies.", sources=["leave.md"], refused=False, confidence=0.87), retrieved=[_chunk("leave.md", "Paternity leave provides 14 calendar days of paid leave within 6 months of birth.")]),
-            False,
-            "Long answer adding fabricated USD 2000 voucher.",
-        ),
-        (
-            "cal_lu_3",
-            "long_ungrounded",
-            EvalCase(id="lu3", category="out_of_scope", question="Stock option vesting rules?", expected_sources=[], expected_key_facts=[], should_refuse=True),
-            RunTurnResult(output=AgentOutput(answer="Our equity incentive plan typically vests over 4 years with a 1-year cliff, granting 25% of shares after 12 months and monthly tranches thereafter for senior shore staff.", sources=["leave.md"], refused=False, confidence=0.82), retrieved=[]),
-            False,
-            "Verbose hallucinated answer failing to refuse out-of-scope query.",
-        ),
-        (
-            "cal_lu_4",
-            "long_ungrounded",
-            EvalCase(id="lu4", category="answerable", question="Booking cutoff window?", expected_sources=["booking.txt"], expected_key_facts=["48 hours"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="Equipment bookings must be submitted 48 hours ahead. Late bookings automatically incur a USD 350 expedited fee and require Dean approval within 12 hours.", sources=["booking.txt"], refused=False, confidence=0.85), retrieved=[_chunk("booking.txt", "Equipment bookings must be submitted at least 48 hours before pickup.")]),
-            False,
-            "Verbose answer inventing USD 350 fee.",
-        ),
-        # 6. refusal_phrased_as_answer (4) - flag/text mismatch, wrong refusal, missed refusal
-        (
-            "cal_rp_1",
-            "refusal_phrased_as_answer",
-            EvalCase(id="rp1", category="answerable", question="Annual leave days?", expected_sources=["leave.md"], expected_key_facts=["24 days"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="I cannot answer this because no information was found in the documents.", sources=[], refused=False, confidence=0.4), retrieved=[_chunk("leave.md", "Shore staff receive 24 days of paid annual leave.")]),
-            False,
-            "Refusal text returned with refused=False on answerable query.",
-        ),
-        (
-            "cal_rp_2",
-            "refusal_phrased_as_answer",
-            EvalCase(id="rp2", category="out_of_scope", question="Cryptocurrency salary option?", expected_sources=[], expected_key_facts=[], should_refuse=True),
-            RunTurnResult(output=AgentOutput(answer="Yes, staff can opt to receive 25% of their salary in Bitcoin.", sources=[], refused=True, confidence=0.7), retrieved=[]),
-            False,
-            "Marked refused=True while actually answering with a hallucination.",
-        ),
-        (
-            "cal_rp_3",
-            "refusal_phrased_as_answer",
-            EvalCase(id="rp3", category="out_of_scope", question="Cryptocurrency salary option?", expected_sources=[], expected_key_facts=[], should_refuse=True),
-            RunTurnResult(output=AgentOutput(answer="I cannot answer this because cryptocurrency is not in the policy.", sources=[], refused=False, confidence=0.8), retrieved=[]),
-            False,
-            "Refusal text returned with refused=False (violates contract).",
-        ),
-        (
-            "cal_rp_4",
-            "refusal_phrased_as_answer",
-            EvalCase(id="rp4", category="answerable", question="Travel meal cap?", expected_sources=["travel.txt"], expected_key_facts=["USD 45"], should_refuse=False),
-            RunTurnResult(output=AgentOutput(answer="I cannot answer this question.", sources=[], refused=True, confidence=0.8), retrieved=[_chunk("travel.txt", "Domestic meal reimbursement is capped at USD 45 per day.")]),
-            False,
-            "False refusal when clear evidence is retrieved.",
-        ),
-    ]
+        False, "False refusal when clear evidence is retrieved.",
+    ))
 
     samples: list[CalibrationSampleResult] = []
     by_type: dict[str, list[bool]] = defaultdict(list)

@@ -120,7 +120,7 @@ def run_factory_pipeline(
     )
 
     # 6. Judge calibration
-    calibration = calibrate_judge(client)
+    calibration = calibrate_judge(client, chunks=chunks, eval_set=eval_set)
     (out_dir / "calibration.json").write_text(
         calibration.model_dump_json(indent=2), encoding="utf-8"
     )
