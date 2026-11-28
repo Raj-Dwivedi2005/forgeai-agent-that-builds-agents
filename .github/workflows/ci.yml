@@ -1,0 +1,27 @@
+name: ForgeAI CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  test-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install --no-deps -e .
+      - name: Lint with ruff
+        run: ruff check forgeai tests app.py
+      - name: Run pytest suite (stubbed LLM, no live model needed)
+        env:
+          FORGEAI_PROVIDER: stub
+        run: pytest -v
