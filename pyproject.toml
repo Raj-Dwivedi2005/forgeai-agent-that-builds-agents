@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=65.5", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forgeai"
+version = "0.1.0"
+description = "ForgeAI: The Agent That Builds Agents - autonomous agent factory with groundability guard, calibrated judge, and critic-optimizer loop."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Raj Dwivedi", email = "rajiaf202704@gmail.com"}
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "PyYAML>=6.0",
+    "httpx>=0.27",
+    "typer>=0.12",
+    "rich>=13.0",
+    "scikit-learn>=1.4",
+    "numpy>=1.26",
+    "python-dotenv>=1.0",
+    "pypdf>=4.0",
+    "python-docx>=1.1",
+    "streamlit>=1.35",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "reportlab>=4.0",
+]
+
+[project.scripts]
+forgeai = "forgeai.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["forgeai*"]
+
+[tool.setuptools.package-data]
+"forgeai.tools" = ["registry.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
