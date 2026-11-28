@@ -1,0 +1,32 @@
+{
+  "doc_dir": "samples\\unseen_check\\docs",
+  "total_files": 3,
+  "loaded_files": 3,
+  "total_chunks": 5,
+  "files": [
+    {
+      "filename": "booking_sop.txt",
+      "file_type": "txt",
+      "status": "ok",
+      "chunks_created": 1,
+      "characters": 548,
+      "message": ""
+    },
+    {
+      "filename": "equipment_inventory.csv",
+      "file_type": "csv",
+      "status": "ok",
+      "chunks_created": 2,
+      "characters": 1063,
+      "message": ""
+    },
+    {
+      "filename": "lab_safety_manual.md",
+      "file_type": "md",
+      "status": "ok",
+      "chunks_created": 2,
+      "characters": 622,
+      "message": ""
+    }
+  ]
+}

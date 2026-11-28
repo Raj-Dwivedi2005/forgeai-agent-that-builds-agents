@@ -1,0 +1,114 @@
+{
+  "coverage_threshold": 0.18,
+  "topics": [
+    {
+      "topic": "Annual Leave",
+      "best_score": 0.9738,
+      "matched_sources": [
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf"
+      ],
+      "matched_excerpts": [
+        "# OceanLine Maritime Services — Shore Staff Leave Policy (v2026.1)  ## 1. Annual Leave - Full-time permanent shore staff receive 24 days of paid annual leave per calendar year. - U",
+        "cal certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days. - Bereavement leave grants 5 paid days for immediate family members (spouse, par"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.97, overlap=1.00, tfidf=0.32)."
+    },
+    {
+      "topic": "Sick Leave",
+      "best_score": 0.9386,
+      "matched_sources": [
+        "shore_leave_policy.md"
+      ],
+      "matched_excerpts": [
+        "# OceanLine Maritime Services — Shore Staff Leave Policy (v2026.1)  ## 1. Annual Leave - Full-time permanent shore staff receive 24 days of paid annual leave per calendar year. - U",
+        "cal certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days. - Bereavement leave grants 5 paid days for immediate family members (spouse, par"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.94, overlap=1.00, tfidf=0.26)."
+    },
+    {
+      "topic": "Parental Leave",
+      "best_score": 0.8971,
+      "matched_sources": [
+        "shore_leave_policy.md"
+      ],
+      "matched_excerpts": [
+        "cal certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days. - Bereavement leave grants 5 paid days for immediate family members (spouse, par",
+        "# OceanLine Maritime Services — Shore Staff Leave Policy (v2026.1)  ## 1. Annual Leave - Full-time permanent shore staff receive 24 days of paid annual leave per calendar year. - U"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.90, overlap=1.00, tfidf=0.20)."
+    },
+    {
+      "topic": "Travel Reimbursements",
+      "best_score": 0.8592,
+      "matched_sources": [
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf"
+      ],
+      "matched_excerpts": [
+        "OCEANLINE MARITIME SERVICES — SHORE STAFF TRAVEL & EXPENSE POLICY Effective Date: 1 January 2026  1. Meals and Per Diem Domestic business travel meal reimbursement is capped at USD",
+        "night in Tier-1 port cities (Singapore, Rotterdam, London, Tokyo) and USD 130 per night elsewhere. Economy class airfare must be booked via the corporate travel desk at least 14 da"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.86, overlap=1.00, tfidf=0.14)."
+    },
+    {
+      "topic": "Meal Reimbursements",
+      "best_score": 0.8402,
+      "matched_sources": [
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf"
+      ],
+      "matched_excerpts": [
+        "OCEANLINE MARITIME SERVICES — SHORE STAFF TRAVEL & EXPENSE POLICY Effective Date: 1 January 2026  1. Meals and Per Diem Domestic business travel meal reimbursement is capped at USD",
+        "gible hybrid employees receive a one-time home-office equipment stipend of USD 350 every 24 months. Annual preventive medical checkup reimbursement is capped at USD 250 per employe"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.84, overlap=1.00, tfidf=0.08)."
+    },
+    {
+      "topic": "Hybrid Work Eligibility",
+      "best_score": 0.9645,
+      "matched_sources": [
+        "shore_remote_benefits.pdf"
+      ],
+      "matched_excerpts": [
+        "[Page 1] OceanLine Shore Staff Hybrid Work & Benefits Guide 1. Hybrid Work Eligibility Confirmed shore staff who have completed their 6-month probation may work remotely up to 2 da",
+        "gible hybrid employees receive a one-time home-office equipment stipend of USD 350 every 24 months. Annual preventive medical checkup reimbursement is capped at USD 250 per employe"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.96, overlap=1.00, tfidf=0.28)."
+    },
+    {
+      "topic": "Cryptocurrency Salary",
+      "best_score": 0.4206,
+      "matched_sources": [],
+      "matched_excerpts": [],
+      "supported": false,
+      "reason": "Unsupported gap (The excerpts do not cover or define rules, figures, or procedures for Cryptocurrency Salary. coverage=0.42, overlap=0.50)."
+    },
+    {
+      "topic": "Stock Options",
+      "best_score": 0.0,
+      "matched_sources": [],
+      "matched_excerpts": [],
+      "supported": false,
+      "reason": "Unsupported gap (0% topic token match in corpus)."
+    }
+  ],
+  "supported_topics": [
+    "Annual Leave",
+    "Sick Leave",
+    "Parental Leave",
+    "Travel Reimbursements",
+    "Meal Reimbursements",
+    "Hybrid Work Eligibility"
+  ],
+  "unsupported_topics": [
+    "Cryptocurrency Salary",
+    "Stock Options"
+  ]
+}

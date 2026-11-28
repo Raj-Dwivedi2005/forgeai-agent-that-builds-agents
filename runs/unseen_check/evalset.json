@@ -1,0 +1,373 @@
+{
+  "seed": 42,
+  "total_generated": 41,
+  "dropped_unverified": 8,
+  "funnel": {
+    "total_generated": 41,
+    "failed_verification": 6,
+    "oos_dropped_answered_by_docs": 2,
+    "duplicates_removed": 8,
+    "capped_after_quota": 1,
+    "admitted": 24,
+    "generation_rounds": 3
+  },
+  "cases": [
+    {
+      "id": "eval_001",
+      "category": "answerable",
+      "question": "What is the daily rate for the BlueROV2 Heavy Underwater Vehicle?",
+      "expected_sources": [
+        "booking_sop.txt",
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "120"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_002",
+      "category": "answerable",
+      "question": "How much is the deposit for the Autonomous Surface Craft Mini-USV?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "400"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_003",
+      "category": "answerable",
+      "question": "What is the daily rate for the Doppler Velocity Log DVL-A50?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "75"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_004",
+      "category": "answerable",
+      "question": "What is the deposit for the Multibeam Imaging Sonar M750d?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "600"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_005",
+      "category": "answerable",
+      "question": "What is the deposit for the LiPo 4S 18Ah Subsea Battery Pack?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "100"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_006",
+      "category": "answerable",
+      "question": "What is the deposit for the Autonomous Surface Craft Mini-USV?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "400"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_007",
+      "category": "answerable",
+      "question": "What is the deposit for the Hyperbaric Pressure Test Tank 30bar?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "250"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_008",
+      "category": "answerable",
+      "question": "What is the daily rate for the LiPo 4S 18Ah Subsea Battery Pack?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "daily_rate_usd: 25"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_009",
+      "category": "answerable",
+      "question": "How many days can the BlueROV2 Heavy Underwater Vehicle be rented for?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 7"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_010",
+      "category": "answerable",
+      "question": "What is the maximum number of days for the Doppler Velocity Log DVL-A50?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 10"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_011",
+      "category": "edge_ambiguous",
+      "question": "What is the maximum number of days for the LiPo 4S 18Ah Subsea Battery Pack?",
+      "expected_sources": [
+        "booking_sop.txt",
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 7",
+        "max_booking_days: 7"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_012",
+      "category": "edge_ambiguous",
+      "question": "What is the maximum number of days for the Autonomous Surface Craft Mini-USV?",
+      "expected_sources": [
+        "booking_sop.txt",
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 5",
+        "max_booking_days: 5"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_013",
+      "category": "out_of_scope",
+      "question": "What are the external industry researchers' payment details?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_014",
+      "category": "out_of_scope",
+      "question": "What are the booking cutoff rules?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_015",
+      "category": "answerable",
+      "question": "How much is the deposit for the BlueROV2 Heavy Underwater Vehicle?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "deposit_usd: 500"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_016",
+      "category": "answerable",
+      "question": "What is the maximum number of days for renting the Autonomous Surface Craft Mini-USV?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 5"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_017",
+      "category": "answerable",
+      "question": "What is the daily rate for the LiPo 4S 18Ah Subsea Battery Pack in USD?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "daily_rate_usd: 25"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_018",
+      "category": "answerable",
+      "question": "What is the maximum number of days for renting the BlueROV2 Heavy Underwater Vehicle?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 7"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_019",
+      "category": "answerable",
+      "question": "What is the deposit amount for the Autonomous Surface Craft Mini-USV?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "deposit_usd: 400"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_020",
+      "category": "answerable",
+      "question": "What is the maximum number of days for renting the Doppler Velocity Log DVL-A50?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 10"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_021",
+      "category": "answerable",
+      "question": "What is the deposit amount for the BlueROV2 Heavy Underwater Vehicle?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "deposit_usd: 500"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_022",
+      "category": "answerable",
+      "question": "What is the daily rate for the Autonomous Surface Craft Mini-USV in USD?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "daily_rate_usd: 95"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_023",
+      "category": "answerable",
+      "question": "What is the deposit amount for the Doppler Velocity Log DVL-A50?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "deposit_usd: 300"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_024",
+      "category": "answerable",
+      "question": "What is the maximum number of days for renting the LiPo 4S 18Ah Subsea Battery Pack?",
+      "expected_sources": [
+        "equipment_inventory.csv"
+      ],
+      "expected_key_facts": [
+        "max_booking_days: 7"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    }
+  ]
+}

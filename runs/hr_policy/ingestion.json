@@ -1,0 +1,32 @@
+{
+  "doc_dir": "samples\\hr_policy\\docs",
+  "total_files": 3,
+  "loaded_files": 3,
+  "total_chunks": 7,
+  "files": [
+    {
+      "filename": "shore_leave_policy.md",
+      "file_type": "md",
+      "status": "ok",
+      "chunks_created": 3,
+      "characters": 1270,
+      "message": ""
+    },
+    {
+      "filename": "shore_remote_benefits.pdf",
+      "file_type": "pdf",
+      "status": "ok",
+      "chunks_created": 2,
+      "characters": 843,
+      "message": ""
+    },
+    {
+      "filename": "shore_travel_expenses.txt",
+      "file_type": "txt",
+      "status": "ok",
+      "chunks_created": 2,
+      "characters": 1096,
+      "message": ""
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "iteration": 1,
+    "target_failure_type": "prompt_defect",
+    "patch_id": "prompt_multichunk_completeness",
+    "targeted_case_ids": [
+      "eval_020"
+    ],
+    "patch_description": "Prompt-defect patch (prompt_multichunk_completeness).",
+    "changes": {
+      "added_completeness_rule": "When answering multi-part or cross-document questions, explicitly include exact values, conditions, and filenames from ALL relevant retrieved chunks.",
+      "example_missed_facts": [
+        "USD 130"
+      ]
+    },
+    "dev_score_before": 0.9286,
+    "dev_score_after": 0.9286,
+    "accepted": false,
+    "reason": "Reverted (prompt_multichunk_completeness): composite score (pass=92.86%, grounding=100.00%, cov=85.71%) did not beat baseline (pass=92.86%, grounding=100.00%, cov=85.71%); kept v1."
+  },
+  {
+    "iteration": 2,
+    "target_failure_type": "prompt_defect",
+    "patch_id": "prompt_exact_filename_units",
+    "targeted_case_ids": [
+      "eval_020"
+    ],
+    "patch_description": "Prompt-defect patch (prompt_exact_filename_units).",
+    "changes": {
+      "added_completeness_rule": "Cite the exact document filename where each specific figure appears, and preserve exact units (USD, days, weeks, bar, %).",
+      "example_missed_facts": [
+        "USD 130"
+      ]
+    },
+    "dev_score_before": 0.9286,
+    "dev_score_after": 0.8571,
+    "accepted": false,
+    "reason": "Reverted (prompt_exact_filename_units): composite score (pass=85.71%, grounding=100.00%, cov=85.71%) did not beat baseline (pass=92.86%, grounding=100.00%, cov=85.71%); kept v1."
+  },
+  {
+    "iteration": 3,
+    "target_failure_type": "prompt_defect",
+    "patch_id": "prompt_subquestion_checklist",
+    "targeted_case_ids": [
+      "eval_020"
+    ],
+    "patch_description": "Prompt-defect patch (prompt_subquestion_checklist).",
+    "changes": {
+      "added_completeness_rule": "Check every part of the user's question against retrieved chunks and state conditional distinctions (e.g., domestic vs international, probation vs confirmed).",
+      "example_missed_facts": [
+        "USD 130"
+      ]
+    },
+    "dev_score_before": 0.9286,
+    "dev_score_after": 0.9286,
+    "accepted": false,
+    "reason": "Reverted (prompt_subquestion_checklist): composite score (pass=92.86%, grounding=100.00%, cov=85.71%) did not beat baseline (pass=92.86%, grounding=100.00%, cov=85.71%); kept v1."
+  }
+]

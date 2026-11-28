@@ -1,0 +1,40 @@
+{
+  "doc_dir": "samples\\ship_spares\\docs",
+  "total_files": 4,
+  "loaded_files": 4,
+  "total_chunks": 12,
+  "files": [
+    {
+      "filename": "procurement_approval_matrix.docx",
+      "file_type": "docx",
+      "status": "ok",
+      "chunks_created": 2,
+      "characters": 621,
+      "message": ""
+    },
+    {
+      "filename": "spares_catalogue.csv",
+      "file_type": "csv",
+      "status": "ok",
+      "chunks_created": 6,
+      "characters": 3462,
+      "message": ""
+    },
+    {
+      "filename": "supplier_nordic_marine.pdf",
+      "file_type": "pdf",
+      "status": "ok",
+      "chunks_created": 2,
+      "characters": 855,
+      "message": ""
+    },
+    {
+      "filename": "supplier_pacific_valves.pdf",
+      "file_type": "pdf",
+      "status": "ok",
+      "chunks_created": 2,
+      "characters": 617,
+      "message": ""
+    }
+  ]
+}

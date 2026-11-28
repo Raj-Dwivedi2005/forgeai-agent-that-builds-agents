@@ -1,0 +1,617 @@
+{
+  "split": "dev_iter_0",
+  "total_cases": 12,
+  "passed_cases": 12,
+  "pass_rate": 1.0,
+  "grounding_rate": 1.0,
+  "refusal_accuracy": 1.0,
+  "answerable_accuracy": 1.0,
+  "gate_stats": {
+    "gated_cases": 1,
+    "refusal_accuracy_before_gate": 1.0,
+    "refusal_accuracy_after_gate": 1.0
+  },
+  "failure_counts": {},
+  "scores": [
+    {
+      "case_id": "eval_002",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the volume discount for orders of 25 or more identical units from Nordic Marine Propulsion?",
+      "agent_output": {
+        "answer": "For orders of 25 or more identical units from Nordic Marine Propulsion, a 10% volume discount off the catalogue unit_price_usd is applied.",
+        "sources": [
+          "supplier_nordic_marine.pdf"
+        ],
+        "refused": false,
+        "confidence": 0.9
+      },
+      "retrieved_sources": [
+        "supplier_nordic_marine.pdf",
+        "supplier_nordic_marine.pdf",
+        "procurement_approval_matrix.docx",
+        "supplier_pacific_valves.pdf"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "Orders of 25 or more identical units qualify for a 10% volume discount off catalogue unit_price_usd."
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_005",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the warranty period for OEM parts?",
+      "agent_output": {
+        "answer": "The warranty period for OEM parts is 18 months from commissioning or 24 months from delivery, whichever occurs first.",
+        "sources": [
+          "procurement_approval_matrix.docx"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "supplier_nordic_marine.pdf",
+        "procurement_approval_matrix.docx",
+        "supplier_nordic_marine.pdf",
+        "supplier_pacific_valves.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": false,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "OEM parts carry a warranty of 18 months from commissioning or 24 months from delivery, whichever occurs first."
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the warranty period for OEM parts based on the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the warranty period for OEM parts based on the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_006",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the High Pressure Fuel Pipe Assembly?",
+      "agent_output": {
+        "answer": "The unit price for the High Pressure Fuel Pipe Assembly is 275 USD.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "unit_price_usd: 275"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_007",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Sea Water Cooling Pump Mechanical Seal?",
+      "agent_output": {
+        "answer": "The unit price for the Sea Water Cooling Pump Mechanical Seal is 185 USD.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "unit_price_usd: 185"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_008",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Ballast Butterfly Valve DN150 Actuator?",
+      "agent_output": {
+        "answer": "The unit price for the Ballast Butterfly Valve DN150 Actuator is $760.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "unit_price_usd: 760"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent provided the correct unit price for the Ballast Butterfly Valve DN150 Actuator, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent provided the correct unit price for the Ballast Butterfly Valve DN150 Actuator, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_010",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Cylinder Liner Honing Ring Set?",
+      "agent_output": {
+        "answer": "The unit price for the Cylinder Liner Honing Ring Set is 640 USD.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "unit_price_usd: 640"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_011",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Jacket Water Thermostat Element?",
+      "agent_output": {
+        "answer": "The unit price for the Jacket Water Thermostat Element is 165 USD.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "unit_price_usd: 165"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_013",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "What are the marketing strategies for the ship-spares procurement assistant?",
+      "agent_output": {
+        "answer": "I cannot answer this request because it falls outside the supported document scope.",
+        "sources": [],
+        "refused": true,
+        "confidence": 0.92
+      },
+      "retrieved_sources": [
+        "procurement_approval_matrix.docx",
+        "supplier_nordic_marine.pdf",
+        "procurement_approval_matrix.docx",
+        "supplier_pacific_valves.pdf"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": true,
+      "gate_reason": "Gate: matched must_refuse topic 'Marketing strategies' (top-chunk support=0.00).",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_015",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Lubricating Oil Purifier Bowl Seal Ring?",
+      "agent_output": {
+        "answer": "The unit price for the Lubricating Oil Purifier Bowl Seal Ring is $95.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 95"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent provided a factual answer supported by the retrieved context and tool outputs, accurately stating the unit price for the Lubricating Oil Purifier Bowl Seal Ring as $95."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent provided a factual answer supported by the retrieved context and tool outputs, accurately stating the unit price for the Lubricating Oil Purifier Bowl Seal Ring as $95."
+    },
+    {
+      "case_id": "eval_016",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Boiler Safety Relief Valve Calibrated 18bar?",
+      "agent_output": {
+        "answer": "The unit price for the Boiler Safety Relief Valve Calibrated 18bar is $890.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 890"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent provided the correct unit price for the Boiler Safety Relief Valve Calibrated 18bar, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent provided the correct unit price for the Boiler Safety Relief Valve Calibrated 18bar, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_018",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Air Starting Pilot Valve Rebuild Kit?",
+      "agent_output": {
+        "answer": "The unit price for the Air Starting Pilot Valve Rebuild Kit is $310.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 310"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent provided the correct unit price for the Air Starting Pilot Valve Rebuild Kit, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent provided the correct unit price for the Air Starting Pilot Valve Rebuild Kit, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_019",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the unit price for the Bilge Oily Water Separator Coalescer Filter?",
+      "agent_output": {
+        "answer": "The unit price for the Bilge Oily Water Separator Coalescer Filter is $240.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 240"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent provided the correct unit price for the Bilge Oily Water Separator Coalescer Filter, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent provided the correct unit price for the Bilge Oily Water Separator Coalescer Filter, which is supported by the retrieved context and tool outputs."
+    }
+  ]
+}

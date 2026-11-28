@@ -1,0 +1,368 @@
+{
+  "seed": 42,
+  "total_generated": 36,
+  "dropped_unverified": 3,
+  "funnel": {
+    "total_generated": 36,
+    "failed_verification": 3,
+    "oos_dropped_answered_by_docs": 0,
+    "duplicates_removed": 2,
+    "capped_after_quota": 7,
+    "admitted": 24,
+    "generation_rounds": 3
+  },
+  "cases": [
+    {
+      "id": "eval_001",
+      "category": "answerable",
+      "question": "How many physical books can an adult cardholder borrow at once?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "12 physical books"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_002",
+      "category": "answerable",
+      "question": "What is the maximum number of physical books a youth cardholder can borrow?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "6 physical books"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_003",
+      "category": "answerable",
+      "question": "How many times can a physical book be renewed online?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 times"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_004",
+      "category": "answerable",
+      "question": "What is the standard overdue fine per day for a physical book?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 0.25 per day"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_005",
+      "category": "answerable",
+      "question": "What is the maximum amount of overdue fines before borrowing privileges are suspended?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 25.00"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_006",
+      "category": "answerable",
+      "question": "How many hours can a registered patron reserve a study room for?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 hours"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_007",
+      "category": "answerable",
+      "question": "How many e-books can a digital e-book patron borrow concurrently?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "8 e-books"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_008",
+      "category": "answerable",
+      "question": "How many holds can a digital e-book patron place?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "5 active holds"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_009",
+      "category": "out_of_scope",
+      "question": "What is the personal information of a patron?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_010",
+      "category": "out_of_scope",
+      "question": "What is the library staff schedule?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_011",
+      "category": "edge_ambiguous",
+      "question": "How many days can a physical book be renewed online?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 times for an extra 14 days each"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_012",
+      "category": "answerable",
+      "question": "How much is the standard overdue fine for a book?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 0.25 per day per late book, capped at USD 10.00 per item."
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_013",
+      "category": "answerable",
+      "question": "What is the maximum fine for a lost book?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 15 processing fee."
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_014",
+      "category": "answerable",
+      "question": "What is the maximum number of e-books a digital e-book patron can borrow at once?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "8 e-books concurrently for 14 days."
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_015",
+      "category": "answerable",
+      "question": "What is the maximum number of study rooms a patron can reserve per day?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 hours per day, 7 days in advance."
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_016",
+      "category": "answerable",
+      "question": "What is the maximum number of holds a digital e-book patron can place at once?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "5 active holds."
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_017",
+      "category": "answerable",
+      "question": "What is the maximum number of days a physical book can be borrowed for?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "21-day loan period."
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_018",
+      "category": "answerable",
+      "question": "What is the maximum number of days a physical book can be renewed for?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 times for an extra 14 days each."
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_019",
+      "category": "answerable",
+      "question": "What is the maximum number of days a digital e-book can be borrowed for?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "14 days."
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_020",
+      "category": "answerable",
+      "question": "How many physical books can an adult cardholder borrow at Metro Public Library?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "12 physical books"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_021",
+      "category": "answerable",
+      "question": "What is the maximum number of e-books an e-book patron can borrow at once?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "8 e-books"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_022",
+      "category": "answerable",
+      "question": "How many times can a physical book be renewed by an adult cardholder?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "2 times"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_023",
+      "category": "answerable",
+      "question": "What is the standard overdue fine for a physical book in USD?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 0.25 per day per late book"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_024",
+      "category": "answerable",
+      "question": "How many days can a physical book be borrowed by an adult cardholder?",
+      "expected_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "expected_key_facts": [
+        "21-day loan period"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "doc_dir": "samples\\single_pdf_check\\docs",
+  "total_files": 1,
+  "loaded_files": 1,
+  "total_chunks": 3,
+  "files": [
+    {
+      "filename": "library_circulation_policy.pdf",
+      "file_type": "pdf",
+      "status": "ok",
+      "chunks_created": 3,
+      "characters": 1047,
+      "message": ""
+    }
+  ]
+}

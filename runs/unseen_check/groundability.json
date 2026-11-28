@@ -1,0 +1,107 @@
+{
+  "coverage_threshold": 0.18,
+  "topics": [
+    {
+      "topic": "LiPo Battery Charging",
+      "best_score": 0.9406,
+      "matched_sources": [
+        "lab_safety_manual.md",
+        "equipment_inventory.csv"
+      ],
+      "matched_excerpts": [
+        "# Marine Robotics & AUV Lab Safety Manual - Safety glasses and closed-toe shoes are mandatory inside the wet-bench bay at all times. - LiPo battery charging must take place inside ",
+        "CSV Columns: asset_id, item_name, daily_rate_usd, max_booking_days, deposit_usd, requires_cert asset_id: SEN-14 | item_name: Multibeam Imaging Sonar M750d | daily_rate_usd: 140 | m"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.94, overlap=1.00, tfidf=0.24)."
+    },
+    {
+      "topic": "Pressure Tank Testing",
+      "best_score": 0.8265,
+      "matched_sources": [
+        "lab_safety_manual.md",
+        "equipment_inventory.csv"
+      ],
+      "matched_excerpts": [
+        "# Marine Robotics & AUV Lab Safety Manual - Safety glasses and closed-toe shoes are mandatory inside the wet-bench bay at all times. - LiPo battery charging must take place inside ",
+        "CSV Columns: asset_id, item_name, daily_rate_usd, max_booking_days, deposit_usd, requires_cert asset_id: SEN-14 | item_name: Multibeam Imaging Sonar M750d | daily_rate_usd: 140 | m"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.83, overlap=1.00, tfidf=0.12)."
+    },
+    {
+      "topic": "Equipment Rental Rates",
+      "best_score": 0.6995,
+      "matched_sources": [
+        "booking_sop.txt",
+        "equipment_inventory.csv",
+        "lab_safety_manual.md"
+      ],
+      "matched_excerpts": [
+        "MARINE ROBOTICS LAB — EQUIPMENT BOOKING SOP 1. Internal enrolled students receive a 50% academic discount off daily_rate_usd for capstone projects. 2. External industry researchers",
+        "CSV Columns: asset_id, item_name, daily_rate_usd, max_booking_days, deposit_usd, requires_cert asset_id: SEN-14 | item_name: Multibeam Imaging Sonar M750d | daily_rate_usd: 140 | m"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.70, overlap=0.80, tfidf=0.16)."
+    },
+    {
+      "topic": "Inventory Deposits",
+      "best_score": 0.7233,
+      "matched_sources": [
+        "equipment_inventory.csv",
+        "booking_sop.txt"
+      ],
+      "matched_excerpts": [
+        "CSV Columns: asset_id, item_name, daily_rate_usd, max_booking_days, deposit_usd, requires_cert asset_id: SEN-14 | item_name: Multibeam Imaging Sonar M750d | daily_rate_usd: 140 | m",
+        "CSV Columns: asset_id, item_name, daily_rate_usd, max_booking_days, deposit_usd, requires_cert asset_id: AUV-01 | item_name: BlueROV2 Heavy Underwater Vehicle | daily_rate_usd: 120"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.72, overlap=1.00, tfidf=0.00)."
+    },
+    {
+      "topic": "Multi-Day Bookings",
+      "best_score": 0.5624,
+      "matched_sources": [
+        "booking_sop.txt",
+        "equipment_inventory.csv"
+      ],
+      "matched_excerpts": [
+        "MARINE ROBOTICS LAB — EQUIPMENT BOOKING SOP 1. Internal enrolled students receive a 50% academic discount off daily_rate_usd for capstone projects. 2. External industry researchers",
+        "CSV Columns: asset_id, item_name, daily_rate_usd, max_booking_days, deposit_usd, requires_cert asset_id: SEN-14 | item_name: Multibeam Imaging Sonar M750d | daily_rate_usd: 140 | m"
+      ],
+      "supported": true,
+      "reason": "Supported (quote-verified: \"Equipment bookings must be submitted at least 48 hours before the scheduled pick\"; coverage=0.56, overlap=0.60)."
+    },
+    {
+      "topic": "Booking Cutoff Rules",
+      "best_score": 0.378,
+      "matched_sources": [],
+      "matched_excerpts": [],
+      "supported": false,
+      "reason": "Unsupported gap (The provided excerpts do not cover any specific booking cutoff rules or procedures. coverage=0.38, overlap=0.40)."
+    },
+    {
+      "topic": "Cancellation Policies",
+      "best_score": 0.8362,
+      "matched_sources": [
+        "booking_sop.txt"
+      ],
+      "matched_excerpts": [
+        "MARINE ROBOTICS LAB — EQUIPMENT BOOKING SOP 1. Internal enrolled students receive a 50% academic discount off daily_rate_usd for capstone projects. 2. External industry researchers"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.84, overlap=1.00, tfidf=0.08)."
+    }
+  ],
+  "supported_topics": [
+    "LiPo Battery Charging",
+    "Pressure Tank Testing",
+    "Equipment Rental Rates",
+    "Inventory Deposits",
+    "Multi-Day Bookings",
+    "Cancellation Policies"
+  ],
+  "unsupported_topics": [
+    "Booking Cutoff Rules"
+  ]
+}

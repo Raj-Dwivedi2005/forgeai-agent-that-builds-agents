@@ -1,0 +1,64 @@
+{
+  "coverage_threshold": 0.18,
+  "topics": [
+    {
+      "topic": "Book Borrowing Limits",
+      "best_score": 0.8736,
+      "matched_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "matched_excerpts": [
+        "[Page 1] Metro Public Library — Borrowing, Fines & Study Room Policy (2026) 1. Physical Book Borrowing Limits Adult cardholders may borrow up to 12 physical books simultaneously fo",
+        "d Lost Items Standard overdue fine is USD 0.25 per day per late book, capped at USD 10.00 per item. Items overdue by more than 45 days are marked Lost and billed at replacement cos"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.87, overlap=1.00, tfidf=0.20)."
+    },
+    {
+      "topic": "Late Fines",
+      "best_score": 0.7339,
+      "matched_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "matched_excerpts": [
+        "[Page 1] Metro Public Library — Borrowing, Fines & Study Room Policy (2026) 1. Physical Book Borrowing Limits Adult cardholders may borrow up to 12 physical books simultaneously fo",
+        "d Lost Items Standard overdue fine is USD 0.25 per day per late book, capped at USD 10.00 per item. Items overdue by more than 45 days are marked Lost and billed at replacement cos"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.73, overlap=1.00, tfidf=0.10)."
+    },
+    {
+      "topic": "Room Hours",
+      "best_score": 0.7787,
+      "matched_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "matched_excerpts": [
+        "d Lost Items Standard overdue fine is USD 0.25 per day per late book, capped at USD 10.00 per item. Items overdue by more than 45 days are marked Lost and billed at replacement cos",
+        "[Page 1] Metro Public Library — Borrowing, Fines & Study Room Policy (2026) 1. Physical Book Borrowing Limits Adult cardholders may borrow up to 12 physical books simultaneously fo"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.78, overlap=1.00, tfidf=0.06)."
+    },
+    {
+      "topic": "E-Book Holds",
+      "best_score": 0.7747,
+      "matched_sources": [
+        "library_circulation_policy.pdf"
+      ],
+      "matched_excerpts": [
+        "d Lost Items Standard overdue fine is USD 0.25 per day per late book, capped at USD 10.00 per item. Items overdue by more than 45 days are marked Lost and billed at replacement cos",
+        "e-book patrons may place up to 5 active holds and borrow up to 8 e-books concurrently for 14 days. E-books expire automatically at the end of the 14-day loan period with zero overd"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.77, overlap=1.00, tfidf=0.15)."
+    }
+  ],
+  "supported_topics": [
+    "Book Borrowing Limits",
+    "Late Fines",
+    "Room Hours",
+    "E-Book Holds"
+  ],
+  "unsupported_topics": []
+}

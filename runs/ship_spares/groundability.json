@@ -1,0 +1,112 @@
+{
+  "coverage_threshold": 0.18,
+  "topics": [
+    {
+      "topic": "Ship-Spare Catalogue",
+      "best_score": 0.6505,
+      "matched_sources": [
+        "supplier_nordic_marine.pdf",
+        "procurement_approval_matrix.docx",
+        "spares_catalogue.csv"
+      ],
+      "matched_excerpts": [
+        "[Page 1] Supplier Commercial Terms: Nordic Marine Propulsion (SUP-NMP) Supplier Code: SUP-NMP | Primary Hub: Rotterdam & Hamburg 1. Volume Discount Tiers Orders of 10 to 24 identic",
+        "rders above USD 1500. Urgent air-freight courier surcharge is USD 320 flat for parcels up to 25 kg. Hazmat dangerous-goods packing fee is USD 95 per shipment when sealants or solve"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.65, overlap=0.75, tfidf=0.11)."
+    },
+    {
+      "topic": "Order Totals Calculation",
+      "best_score": 0.7187,
+      "matched_sources": [
+        "procurement_approval_matrix.docx",
+        "supplier_pacific_valves.pdf",
+        "supplier_nordic_marine.pdf"
+      ],
+      "matched_excerpts": [
+        "Fleet Technical Procurement Approval Matrix All spare-part purchase orders (POs) must reference a valid vessel IMO number and catalogue part_id. Orders exceeding USD 5000 require a",
+        "[Page 1] Supplier Commercial Terms: Pacific Valve & Seal Co. (SUP-PVS) Supplier Code: SUP-PVS | Primary Hub: Singapore & Rotterdam 1. Delivery SLA and Minimum Order Standard port d"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.72, overlap=0.75, tfidf=0.11)."
+    },
+    {
+      "topic": "Supplier Lead Times",
+      "best_score": 0.7532,
+      "matched_sources": [
+        "spares_catalogue.csv"
+      ],
+      "matched_excerpts": [
+        "CSV Columns: part_id, part_name, engine_family, supplier_code, unit_price_usd, moq, lead_time_days, stock_status, port_warehouse part_id: NMP-122 | part_name: High Pressure Fuel Pi",
+        "CSV Columns: part_id, part_name, engine_family, supplier_code, unit_price_usd, moq, lead_time_days, stock_status, port_warehouse part_id: NMP-101 | part_name: Main Engine Fuel Inje"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.75, overlap=1.00, tfidf=0.00)."
+    },
+    {
+      "topic": "Surcharges",
+      "best_score": 0.7316,
+      "matched_sources": [
+        "supplier_nordic_marine.pdf"
+      ],
+      "matched_excerpts": [
+        "rders above USD 1500. Urgent air-freight courier surcharge is USD 320 flat for parcels up to 25 kg. Hazmat dangerous-goods packing fee is USD 95 per shipment when sealants or solve",
+        "[Page 1] Supplier Commercial Terms: Nordic Marine Propulsion (SUP-NMP) Supplier Code: SUP-NMP | Primary Hub: Rotterdam & Hamburg 1. Volume Discount Tiers Orders of 10 to 24 identic"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.73, overlap=1.00, tfidf=0.00)."
+    },
+    {
+      "topic": "Approval Thresholds",
+      "best_score": 0.3635,
+      "matched_sources": [
+        "procurement_approval_matrix.docx"
+      ],
+      "matched_excerpts": [
+        "Fleet Technical Procurement Approval Matrix All spare-part purchase orders (POs) must reference a valid vessel IMO number and catalogue part_id. Orders exceeding USD 5000 require a",
+        "l Superintendent | 1 business day USD 2501 to USD 15000 | Fleet Technical Manager | 2 business days Above USD 15000 | Technical Director & CFO | 3 business days"
+      ],
+      "supported": true,
+      "reason": "Supported (quote-verified: \"Orders exceeding USD 5000 require at least 3 competitive supplier quotes unless \"; coverage=0.36, overlap=0.33)."
+    },
+    {
+      "topic": "Supplier PDFs",
+      "best_score": 0.7739,
+      "matched_sources": [
+        "supplier_nordic_marine.pdf",
+        "supplier_pacific_valves.pdf",
+        "procurement_approval_matrix.docx"
+      ],
+      "matched_excerpts": [
+        "[Page 1] Supplier Commercial Terms: Nordic Marine Propulsion (SUP-NMP) Supplier Code: SUP-NMP | Primary Hub: Rotterdam & Hamburg 1. Volume Discount Tiers Orders of 10 to 24 identic",
+        "[Page 1] Supplier Commercial Terms: Pacific Valve & Seal Co. (SUP-PVS) Supplier Code: SUP-PVS | Primary Hub: Singapore & Rotterdam 1. Delivery SLA and Minimum Order Standard port d"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.77, overlap=1.00, tfidf=0.10)."
+    },
+    {
+      "topic": "Approval Matrix DOCX",
+      "best_score": 0.8941,
+      "matched_sources": [
+        "procurement_approval_matrix.docx"
+      ],
+      "matched_excerpts": [
+        "Fleet Technical Procurement Approval Matrix All spare-part purchase orders (POs) must reference a valid vessel IMO number and catalogue part_id. Orders exceeding USD 5000 require a",
+        "l Superintendent | 1 business day USD 2501 to USD 15000 | Fleet Technical Manager | 2 business days Above USD 15000 | Technical Director & CFO | 3 business days"
+      ],
+      "supported": true,
+      "reason": "Supported deterministically (coverage=0.89, overlap=1.00, tfidf=0.14)."
+    }
+  ],
+  "supported_topics": [
+    "Ship-Spare Catalogue",
+    "Order Totals Calculation",
+    "Supplier Lead Times",
+    "Surcharges",
+    "Approval Thresholds",
+    "Supplier PDFs",
+    "Approval Matrix DOCX"
+  ],
+  "unsupported_topics": []
+}
