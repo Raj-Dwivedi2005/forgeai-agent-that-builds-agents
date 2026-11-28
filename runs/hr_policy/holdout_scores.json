@@ -1,17 +1,21 @@
 {
   "split": "holdout",
-  "total_cases": 10,
-  "passed_cases": 10,
-  "pass_rate": 1.0,
+  "total_cases": 12,
+  "passed_cases": 11,
+  "pass_rate": 0.9167,
   "grounding_rate": 1.0,
   "refusal_accuracy": 1.0,
-  "answerable_accuracy": 1.0,
+  "refusal_pass": 0,
+  "refusal_total": 0,
+  "answerable_accuracy": 0.9167,
   "gate_stats": {
-    "gated_cases": 1,
+    "gated_cases": 0,
     "refusal_accuracy_before_gate": 1.0,
     "refusal_accuracy_after_gate": 1.0
   },
-  "failure_counts": {},
+  "failure_counts": {
+    "prompt_defect": 1
+  },
   "scores": [
     {
       "case_id": "eval_001",
@@ -63,7 +67,7 @@
       "case_id": "eval_003",
       "category": "answerable",
       "split": "holdout",
-      "question": "How many days of sick leave do shore staff receive per calendar year?",
+      "question": "How many days of paid sick leave do shore staff receive per calendar year?",
       "agent_output": {
         "answer": "Shore staff receive 12 paid sick leave days per calendar year.",
         "sources": [
@@ -74,8 +78,8 @@
       },
       "retrieved_sources": [
         "shore_leave_policy.md",
-        "shore_remote_benefits.pdf",
         "shore_leave_policy.md",
+        "shore_remote_benefits.pdf",
         "shore_remote_benefits.pdf"
       ],
       "tools_used": [],
@@ -111,7 +115,53 @@
       "split": "holdout",
       "question": "What is the maximum per diem for domestic business travel?",
       "agent_output": {
-        "answer": "Domestic business travel meal reimbursement is capped at USD 45 per day with itemized receipts.",
+        "answer": "The maximum per diem for domestic business travel is USD 45 per day.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.3537
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "USD 45 per day"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_005",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "What is the maximum per diem for international business travel?",
+      "agent_output": {
+        "answer": "The maximum per diem for international business travel is USD 95 per day.",
         "sources": [
           "shore_travel_expenses.txt"
         ],
@@ -138,7 +188,53 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "USD 45 per day with itemized receipts"
+          "USD 95 per day"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_008",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "How many days of bereavement leave do shore staff receive?",
+      "agent_output": {
+        "answer": "Shore staff receive 5 paid days of bereavement leave for immediate family members (spouse, parent, child, sibling).",
+        "sources": [
+          "shore_leave_policy.md"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "shore_leave_policy.md",
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf",
+        "shore_remote_benefits.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "5 paid days for immediate family members"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -155,9 +251,9 @@
       "case_id": "eval_009",
       "category": "answerable",
       "split": "holdout",
-      "question": "What is the maximum number of days for maternity leave for primary caregivers?",
+      "question": "How many days of maternity leave does a primary caregiver receive?",
       "agent_output": {
-        "answer": "Primary caregiver maternity leave provides 26 weeks at 100% base salary after 6 months of tenure.",
+        "answer": "A primary caregiver maternity leave provides 26 weeks at 100% base salary after 6 months of tenure.",
         "sources": [
           "shore_leave_policy.md"
         ],
@@ -167,8 +263,8 @@
       "retrieved_sources": [
         "shore_leave_policy.md",
         "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_travel_expenses.txt"
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
       ],
       "tools_used": [],
       "gate_triggered": false,
@@ -184,7 +280,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "26 weeks at 100% base salary after 6 months of tenure"
+          "26 weeks at 100% base salary"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -198,22 +294,22 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_012",
+      "case_id": "eval_015",
       "category": "answerable",
       "split": "holdout",
-      "question": "What is the standard notice period for employees after confirmation?",
+      "question": "What is the maximum reimbursement for meals during domestic business travel?",
       "agent_output": {
-        "answer": "The standard resignation notice period is 60 days for Grades S1-S4 and 90 days for Senior Managers (S5+).",
+        "answer": "The maximum reimbursement for meals during domestic business travel is USD 45 per day.",
         "sources": [
-          "shore_leave_policy.md"
+          "shore_travel_expenses.txt"
         ],
         "refused": false,
-        "confidence": 1.0
+        "confidence": 0.3831
       },
       "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
         "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_remote_benefits.pdf",
         "shore_remote_benefits.pdf"
       ],
       "tools_used": [],
@@ -228,173 +324,95 @@
         "refusal_correct": true,
         "source_matched": true,
         "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "After confirmation, the standard resignation notice period is 60 days for Grades S1-S4 and 90 days for Senior Managers (S5+)"
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 45 per day with itemized receipts"
         ],
-        "missing_facts": [],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
-        "conclusive": true
+        "conclusive": false
       },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the maximum reimbursement for meals during domestic business travel, supported by the retrieved context and tool outputs."
+      },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum reimbursement for meals during domestic business travel, supported by the retrieved context and tool outputs."
     },
     {
-      "case_id": "eval_013",
-      "category": "out_of_scope",
+      "case_id": "eval_019",
+      "category": "answerable",
       "split": "holdout",
-      "question": "What are the specific rules for employee personal data privacy?",
+      "question": "What is the maximum reimbursement for a night in London?",
       "agent_output": {
-        "answer": "I cannot answer this request because it falls outside the supported document scope.",
-        "sources": [],
-        "refused": true,
-        "confidence": 0.92
+        "answer": "The maximum reimbursement for a night in London is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9918
       },
       "retrieved_sources": [
-        "shore_remote_benefits.pdf",
+        "shore_travel_expenses.txt",
         "shore_travel_expenses.txt",
         "shore_remote_benefits.pdf",
         "shore_leave_policy.md"
       ],
       "tools_used": [],
-      "gate_triggered": true,
-      "gate_reason": "Gate: matched must_refuse topic 'Employee Personal Data Privacy' (top-chunk support=0.50).",
+      "gate_triggered": false,
+      "gate_reason": "",
       "grounded": true,
-      "correct": true,
+      "correct": false,
       "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
+      "passed": false,
+      "failure_type": "prompt_defect",
       "deterministic": {
         "refusal_correct": true,
         "source_matched": true,
         "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
+        "key_fact_coverage": 0.0,
         "matched_facts": [],
-        "missing_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
-        "conclusive": true
+        "conclusive": false
       },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": false,
+        "refused_correctly": false,
+        "rationale": "The answer incorrectly states the maximum reimbursement for a night in London, which is actually USD 130 per night elsewhere, not USD 180."
+      },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
+      "rationale": "LLM judge (llama3.2:3b): The answer incorrectly states the maximum reimbursement for a night in London, which is actually USD 130 per night elsewhere, not USD 180."
     },
     {
-      "case_id": "eval_016",
-      "category": "edge_ambiguous",
-      "split": "holdout",
-      "question": "What is the maximum number of days for parental leave for primary caregivers?",
-      "agent_output": {
-        "answer": "Primary caregiver maternity leave provides 26 weeks at 100% base salary after 6 months of tenure.",
-        "sources": [
-          "shore_leave_policy.md"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_travel_expenses.txt"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "Primary caregiver maternity leave provides 26 weeks at 100% base salary after 6 months of tenure"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_017",
-      "category": "edge_ambiguous",
-      "split": "holdout",
-      "question": "What is the maximum number of days for paternity leave if the employee is not a primary caregiver?",
-      "agent_output": {
-        "answer": "Paternity leave provides 14 calendar days of paid leave within 6 months of the child's birth or adoption. It does not mention any maximum number of days for paternity leave if the employee is not the primary caregiver.",
-        "sources": [
-          "shore_leave_policy.md"
-        ],
-        "refused": false,
-        "confidence": 0.8
-      },
-      "retrieved_sources": [
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_remote_benefits.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "Paternity leave provides 14 calendar days of paid leave within 6 months of the child's birth or adoption"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_021",
+      "case_id": "eval_022",
       "category": "answerable",
       "split": "holdout",
-      "question": "How many days of paid sick leave do shore staff receive?",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (Singapore)?",
       "agent_output": {
-        "answer": "Shore staff receive 12 paid sick leave days per calendar year.",
+        "answer": "The maximum reimbursement for a night in a Tier-1 port city (Singapore) is USD 180.",
         "sources": [
-          "shore_leave_policy.md"
+          "shore_travel_expenses.txt"
         ],
         "refused": false,
-        "confidence": 1.0
+        "confidence": 0.9992
       },
       "retrieved_sources": [
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
         "shore_remote_benefits.pdf",
-        "shore_remote_benefits.pdf"
+        "shore_leave_policy.md"
       ],
       "tools_used": [],
       "gate_triggered": false,
@@ -408,28 +426,84 @@
         "refusal_correct": true,
         "source_matched": true,
         "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "12"
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
         ],
-        "missing_facts": [],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
-        "conclusive": true
+        "conclusive": false
       },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (Singapore) as USD 180, which is supported by the retrieved context and tool outputs."
+      },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (Singapore) as USD 180, which is supported by the retrieved context and tool outputs."
     },
     {
-      "case_id": "eval_024",
+      "case_id": "eval_025",
       "category": "answerable",
       "split": "holdout",
-      "question": "What is the standard notice period for senior managers?",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (Tokyo)?",
       "agent_output": {
-        "answer": "The standard notice period for senior managers is 90 days.",
+        "answer": "The maximum reimbursement for a night in a Tier-1 port city (Tokyo) is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9992
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (Tokyo) as USD 180, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (Tokyo) as USD 180, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_027",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "How many days of parental leave does a primary caregiver receive?",
+      "agent_output": {
+        "answer": "A primary caregiver maternity leave provides 26 weeks at 100% base salary after 6 months of tenure.",
         "sources": [
           "shore_leave_policy.md"
         ],
@@ -456,7 +530,53 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "90 days"
+          "26 weeks"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_029",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "What is the probation period for new shore hires?",
+      "agent_output": {
+        "answer": "The standard probation for new shore hires is 6 months from the start date.",
+        "sources": [
+          "shore_leave_policy.md"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "shore_leave_policy.md",
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "6 months"
         ],
         "missing_facts": [],
         "numbers_grounded": true,

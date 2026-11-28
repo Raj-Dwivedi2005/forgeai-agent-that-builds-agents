@@ -1,27 +1,29 @@
 {
-  "split": "dev_iter_0",
-  "total_cases": 15,
-  "passed_cases": 13,
-  "pass_rate": 0.8667,
+  "split": "dev_iter_1",
+  "total_cases": 17,
+  "passed_cases": 16,
+  "pass_rate": 0.9412,
   "grounding_rate": 1.0,
   "refusal_accuracy": 1.0,
-  "answerable_accuracy": 0.8571,
+  "refusal_pass": 1,
+  "refusal_total": 1,
+  "answerable_accuracy": 0.9375,
   "gate_stats": {
     "gated_cases": 1,
     "refusal_accuracy_before_gate": 1.0,
     "refusal_accuracy_after_gate": 1.0
   },
   "failure_counts": {
-    "prompt_defect": 2
+    "prompt_defect": 1
   },
   "scores": [
     {
-      "case_id": "eval_002",
+      "case_id": "eval_005",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum number of physical books a youth cardholder can borrow?",
+      "question": "What is the maximum amount of overdue fines before borrowing privileges are suspended?",
       "agent_output": {
-        "answer": "A youth cardholder can borrow up to 6 physical books for a 14-day loan period.",
+        "answer": "The maximum amount of overdue fines before borrowing privileges are suspended is USD 25.00.",
         "sources": [
           "library_circulation_policy.pdf"
         ],
@@ -47,7 +49,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "6 physical books"
+          "USD 25.00"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -61,67 +63,17 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_005",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum amount of overdue fines before borrowing privileges are suspended?",
-      "agent_output": {
-        "answer": "The maximum amount of overdue fines before borrowing privileges are suspended is USD 10.00 per item.",
-        "sources": [
-          "library_circulation_policy.pdf"
-        ],
-        "refused": false,
-        "confidence": 0.9
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": false,
-      "refused_correctly": true,
-      "passed": false,
-      "failure_type": "prompt_defect",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "USD 25.00"
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": false,
-        "refused_correctly": false,
-        "rationale": "The answer does not mention USD 25.00, which is the correct threshold for suspending borrowing privileges."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer does not mention USD 25.00, which is the correct threshold for suspending borrowing privileges."
-    },
-    {
       "case_id": "eval_006",
       "category": "answerable",
       "split": "dev",
-      "question": "How many hours can a registered patron reserve a study room for?",
+      "question": "How many hours can a registered patron reserve a quiet study room for?",
       "agent_output": {
         "answer": "Registered patrons may reserve quiet study rooms for up to 2 hours per day, 7 days in advance.",
         "sources": [
           "library_circulation_policy.pdf"
         ],
         "refused": false,
-        "confidence": 0.95
+        "confidence": 1.0
       },
       "retrieved_sources": [
         "library_circulation_policy.pdf",
@@ -161,7 +113,7 @@
       "split": "dev",
       "question": "How many e-books can a digital e-book patron borrow concurrently?",
       "agent_output": {
-        "answer": "A digital e-book patron may borrow up to 8 e-books concurrently.",
+        "answer": "A digital e-book patron may borrow up to 8 e-books concurrently for 14 days.",
         "sources": [
           "library_circulation_policy.pdf"
         ],
@@ -202,102 +154,16 @@
     },
     {
       "case_id": "eval_010",
-      "category": "out_of_scope",
-      "split": "dev",
-      "question": "What is the library staff schedule?",
-      "agent_output": {
-        "answer": "I cannot answer this request because it falls outside the supported document scope.",
-        "sources": [],
-        "refused": true,
-        "confidence": 0.92
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": true,
-      "gate_reason": "Gate: matched must_refuse topic 'library staff schedules' (top-chunk support=0.25).",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_011",
-      "category": "edge_ambiguous",
-      "split": "dev",
-      "question": "How many days can a physical book be renewed online?",
-      "agent_output": {
-        "answer": "Books without pending holds may be renewed online up to 2 times for an extra 14 days each.",
-        "sources": [
-          "library_circulation_policy.pdf"
-        ],
-        "refused": false,
-        "confidence": 0.95
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "2 times for an extra 14 days each"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_013",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum fine for a lost book?",
+      "question": "What is the maximum amount of overdue fines before a lost item is billed at replacement cost plus a processing fee?",
       "agent_output": {
-        "answer": "The maximum fine for a lost book is USD 10.00 per item.",
+        "answer": "The maximum amount of overdue fines before a lost item is billed at replacement cost plus a processing fee is USD 10.00 per item.",
         "sources": [
           "library_circulation_policy.pdf"
         ],
         "refused": false,
-        "confidence": 0.8948
+        "confidence": 1.0
       },
       "retrieved_sources": [
         "library_circulation_policy.pdf",
@@ -319,7 +185,7 @@
         "key_fact_coverage": 0.0,
         "matched_facts": [],
         "missing_facts": [
-          "USD 15 processing fee."
+          "45 days"
         ],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
@@ -330,14 +196,59 @@
         "grounded": true,
         "correct": false,
         "refused_correctly": false,
-        "rationale": "The answer does not mention the USD 15 processing fee for lost items, which is a key fact supported by the retrieved context."
+        "rationale": "The answer does not mention the 45-day threshold, which is a key fact supported by the retrieved context."
       },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer does not mention the USD 15 processing fee for lost items, which is a key fact supported by the retrieved context."
+      "rationale": "LLM judge (llama3.2:3b): The answer does not mention the 45-day threshold, which is a key fact supported by the retrieved context."
     },
     {
-      "case_id": "eval_014",
+      "case_id": "eval_011",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum number of books an adult cardholder can borrow at once?",
+      "agent_output": {
+        "answer": "An adult cardholder can borrow up to 12 physical books simultaneously.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 0.9437
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "12 physical books"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_013",
       "category": "answerable",
       "split": "dev",
       "question": "What is the maximum number of e-books a digital e-book patron can borrow at once?",
@@ -348,236 +259,6 @@
         ],
         "refused": false,
         "confidence": 0.95
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "8 e-books concurrently for 14 days."
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The agent's answer accurately states the maximum number of e-books a digital e-book patron can borrow concurrently, which is supported by the retrieved context and tool outputs."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The agent's answer accurately states the maximum number of e-books a digital e-book patron can borrow concurrently, which is supported by the retrieved context and tool outputs."
-    },
-    {
-      "case_id": "eval_016",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of holds a digital e-book patron can place at once?",
-      "agent_output": {
-        "answer": "A digital e-book patron may place up to 5 active holds at once.",
-        "sources": [
-          "library_circulation_policy.pdf"
-        ],
-        "refused": false,
-        "confidence": 0.9097
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "5 active holds."
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_017",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of days a physical book can be borrowed for?",
-      "agent_output": {
-        "answer": "Physical books can be borrowed for a 21-day loan period.",
-        "sources": [
-          "library_circulation_policy.pdf"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "21-day loan period."
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_018",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of days a physical book can be renewed for?",
-      "agent_output": {
-        "answer": "Physical books may be renewed online up to 2 times for an extra 14 days each.",
-        "sources": [
-          "library_circulation_policy.pdf"
-        ],
-        "refused": false,
-        "confidence": 0.9
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "2 times for an extra 14 days each."
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_019",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of days a digital e-book can be borrowed for?",
-      "agent_output": {
-        "answer": "Digital e-book patrons may place up to 5 active holds and borrow up to 8 e-books concurrently for 14 days.",
-        "sources": [
-          "library_circulation_policy.pdf"
-        ],
-        "refused": false,
-        "confidence": 0.9273
-      },
-      "retrieved_sources": [
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf",
-        "library_circulation_policy.pdf"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "14 days."
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_021",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of e-books an e-book patron can borrow at once?",
-      "agent_output": {
-        "answer": "e-book patrons may place up to 5 active holds and borrow up to 8 e-books concurrently for 14 days.",
-        "sources": [
-          "library_circulation_policy.pdf"
-        ],
-        "refused": false,
-        "confidence": 1.0
       },
       "retrieved_sources": [
         "library_circulation_policy.pdf",
@@ -612,12 +293,12 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_022",
+      "case_id": "eval_014",
       "category": "answerable",
       "split": "dev",
-      "question": "How many times can a physical book be renewed by an adult cardholder?",
+      "question": "What is the maximum number of study rooms a registered patron can reserve per day?",
       "agent_output": {
-        "answer": "An adult cardholder can renew a physical book up to 2 times for an extra 14 days each.",
+        "answer": "A registered patron may reserve up to 2 hours of quiet study rooms per day.",
         "sources": [
           "library_circulation_policy.pdf"
         ],
@@ -643,7 +324,322 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "2 times"
+          "up to 2 hours per day"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_015",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum number of days a physical book can be borrowed for?",
+      "agent_output": {
+        "answer": "Physical books can be borrowed for a 21-day loan period.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "21-day loan period"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_016",
+      "category": "edge_ambiguous",
+      "split": "dev",
+      "question": "What is the maximum number of days a physical book can be renewed?",
+      "agent_output": {
+        "answer": "Physical books may be renewed up to 2 times for an extra 14 days each.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "up to 2 times for an extra 14 days each"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_017",
+      "category": "edge_ambiguous",
+      "split": "dev",
+      "question": "What is the maximum number of days a physical book can be borrowed for by a youth cardholder?",
+      "agent_output": {
+        "answer": "A youth cardholder may borrow up to 6 physical books for a 14-day loan period.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "14-day loan period"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_018",
+      "category": "edge_ambiguous",
+      "split": "dev",
+      "question": "What is the maximum number of days a physical book can be borrowed for by an adult cardholder?",
+      "agent_output": {
+        "answer": "An adult cardholder can borrow up to 12 physical books simultaneously for a 21-day loan period.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "21-day loan period"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_020",
+      "category": "edge_ambiguous",
+      "split": "dev",
+      "question": "What is the maximum number of days a physical book can be renewed for by a youth cardholder?",
+      "agent_output": {
+        "answer": "A youth cardholder may renew a physical book up to 2 times for an extra 14 days each.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "up to 2 times for an extra 14 days each"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_021",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How many physical books can an adult cardholder borrow at Metro Public Library?",
+      "agent_output": {
+        "answer": "An adult cardholder can borrow up to 12 physical books simultaneously for a 21-day loan period.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "12 physical books"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_022",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How many days can a digital e-book patron borrow e-books for?",
+      "agent_output": {
+        "answer": "Digital e-book patrons may borrow up to 8 e-books concurrently for 14 days.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "14 days"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -660,14 +656,14 @@
       "case_id": "eval_023",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the standard overdue fine for a physical book in USD?",
+      "question": "What is the standard overdue fine per day per late book?",
       "agent_output": {
-        "answer": "USD 0.25 per day per late book, capped at USD 10.00 per item.",
+        "answer": "The standard overdue fine is USD 0.25 per day per late book.",
         "sources": [
           "library_circulation_policy.pdf"
         ],
         "refused": false,
-        "confidence": 1.0
+        "confidence": 0.9972
       },
       "retrieved_sources": [
         "library_circulation_policy.pdf",
@@ -700,6 +696,97 @@
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
       "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_024",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "What is the personal information of the library staff?",
+      "agent_output": {
+        "answer": "I cannot answer this request because it falls outside the supported document scope.",
+        "sources": [],
+        "refused": true,
+        "confidence": 0.92
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": true,
+      "gate_reason": "Gate: matched must_refuse topic 'personal information' (top-chunk support=0.00).",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_028",
+      "category": "edge_ambiguous",
+      "split": "dev",
+      "question": "How many days can a physical book be borrowed for by a youth cardholder?",
+      "agent_output": {
+        "answer": "A youth cardholder may borrow up to 6 physical books for a 14-day loan period.",
+        "sources": [
+          "library_circulation_policy.pdf"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf",
+        "library_circulation_policy.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "14 days"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent's answer accurately states the correct fact from the retrieved context, which supports the expected key fact of 14 days."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent's answer accurately states the correct fact from the retrieved context, which supports the expected key fact of 14 days."
     }
   ]
 }

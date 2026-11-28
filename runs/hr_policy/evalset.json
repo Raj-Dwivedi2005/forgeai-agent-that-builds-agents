@@ -1,15 +1,15 @@
 {
   "seed": 42,
-  "total_generated": 35,
-  "dropped_unverified": 5,
+  "total_generated": 61,
+  "dropped_unverified": 16,
   "funnel": {
-    "total_generated": 35,
-    "failed_verification": 5,
-    "oos_dropped_answered_by_docs": 0,
-    "duplicates_removed": 2,
+    "total_generated": 61,
+    "failed_verification": 10,
+    "oos_dropped_answered_by_docs": 6,
+    "duplicates_removed": 11,
     "capped_after_quota": 4,
-    "admitted": 24,
-    "generation_rounds": 2
+    "admitted": 30,
+    "generation_rounds": 3
   },
   "cases": [
     {
@@ -30,12 +30,12 @@
     {
       "id": "eval_002",
       "category": "answerable",
-      "question": "What is the maximum number of unused annual leave days that can be carried forward into the next year?",
+      "question": "What is the maximum number of consecutive days shore staff can request for annual leave?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "Up to 5 unused annual leave days may be carried forward into Q1 (until 31 March) of the next year"
+        "5 or more consecutive days"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -45,7 +45,7 @@
     {
       "id": "eval_003",
       "category": "answerable",
-      "question": "How many days of sick leave do shore staff receive per calendar year?",
+      "question": "How many days of paid sick leave do shore staff receive per calendar year?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
@@ -65,7 +65,7 @@
         "shore_travel_expenses.txt"
       ],
       "expected_key_facts": [
-        "USD 45 per day with itemized receipts"
+        "USD 45 per day"
       ],
       "should_refuse": false,
       "split": "holdout",
@@ -80,10 +80,10 @@
         "shore_travel_expenses.txt"
       ],
       "expected_key_facts": [
-        "USD 95 per day (USD 75 per day if breakfast and lunch are hosted)"
+        "USD 95 per day"
       ],
       "should_refuse": false,
-      "split": "dev",
+      "split": "holdout",
       "verified_grounding": true,
       "verification_note": "All key facts verified in cited sources."
     },
@@ -95,7 +95,7 @@
         "shore_travel_expenses.txt"
       ],
       "expected_key_facts": [
-        "USD 180 per night in Tier-1 port cities (Singapore, Rotterdam, London, Tokyo)"
+        "USD 180 per night"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -110,7 +110,7 @@
         "shore_travel_expenses.txt"
       ],
       "expected_key_facts": [
-        "USD 130 per night elsewhere"
+        "USD 130 per night"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -120,27 +120,27 @@
     {
       "id": "eval_008",
       "category": "answerable",
-      "question": "What is the maximum number of days for bereavement leave?",
+      "question": "How many days of bereavement leave do shore staff receive?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "5 paid days for immediate family members (spouse, parent, child, sibling)"
+        "5 paid days for immediate family members"
       ],
       "should_refuse": false,
-      "split": "dev",
+      "split": "holdout",
       "verified_grounding": true,
       "verification_note": "All key facts verified in cited sources."
     },
     {
       "id": "eval_009",
       "category": "answerable",
-      "question": "What is the maximum number of days for maternity leave for primary caregivers?",
+      "question": "How many days of maternity leave does a primary caregiver receive?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "26 weeks at 100% base salary after 6 months of tenure"
+        "26 weeks at 100% base salary"
       ],
       "should_refuse": false,
       "split": "holdout",
@@ -150,12 +150,12 @@
     {
       "id": "eval_010",
       "category": "answerable",
-      "question": "What is the maximum number of days for paternity leave?",
+      "question": "How many days of paternity leave does shore staff receive?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "14 calendar days of paid leave within 6 months of the child's birth or adoption"
+        "14 calendar days of paid leave"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -170,7 +170,7 @@
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "Standard probation for new shore hires is 6 months from the start date"
+        "6 months from the start date"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -180,33 +180,37 @@
     {
       "id": "eval_012",
       "category": "answerable",
-      "question": "What is the standard notice period for employees after confirmation?",
+      "question": "What is the standard notice period for new shore hires?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "After confirmation, the standard resignation notice period is 60 days for Grades S1-S4 and 90 days for Senior Managers (S5+)"
+        "14 days written notice"
       ],
       "should_refuse": false,
-      "split": "holdout",
+      "split": "dev",
       "verified_grounding": true,
       "verification_note": "All key facts verified in cited sources."
     },
     {
       "id": "eval_013",
-      "category": "out_of_scope",
-      "question": "What are the specific rules for employee personal data privacy?",
-      "expected_sources": [],
-      "expected_key_facts": [],
-      "should_refuse": true,
-      "split": "holdout",
+      "category": "answerable",
+      "question": "What is the standard notice period for Senior Managers?",
+      "expected_sources": [
+        "shore_leave_policy.md"
+      ],
+      "expected_key_facts": [
+        "90 days"
+      ],
+      "should_refuse": false,
+      "split": "dev",
       "verified_grounding": true,
-      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+      "verification_note": "All key facts verified in cited sources."
     },
     {
       "id": "eval_014",
       "category": "out_of_scope",
-      "question": "What are the specific rules for cryptocurrency salary disbursement?",
+      "question": "What is the maximum number of days shore staff can request for ground transport and claims?",
       "expected_sources": [],
       "expected_key_facts": [],
       "should_refuse": true,
@@ -216,13 +220,28 @@
     },
     {
       "id": "eval_015",
-      "category": "edge_ambiguous",
-      "question": "What is the maximum number of days for sick leave if a medical certificate is not provided?",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for meals during domestic business travel?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 45 per day with itemized receipts"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_016",
+      "category": "answerable",
+      "question": "How many days of paid sick leave do shore staff receive?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "A medical certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days"
+        "12 paid sick leave days per calendar year"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -230,44 +249,29 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_016",
-      "category": "edge_ambiguous",
-      "question": "What is the maximum number of days for parental leave for primary caregivers?",
-      "expected_sources": [
-        "shore_leave_policy.md"
-      ],
-      "expected_key_facts": [
-        "Primary caregiver maternity leave provides 26 weeks at 100% base salary after 6 months of tenure"
-      ],
-      "should_refuse": false,
-      "split": "holdout",
-      "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
-    },
-    {
       "id": "eval_017",
-      "category": "edge_ambiguous",
-      "question": "What is the maximum number of days for paternity leave if the employee is not a primary caregiver?",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city?",
       "expected_sources": [
-        "shore_leave_policy.md"
+        "shore_travel_expenses.txt"
       ],
       "expected_key_facts": [
-        "Paternity leave provides 14 calendar days of paid leave within 6 months of the child's birth or adoption"
+        "USD 130 per night elsewhere"
       ],
       "should_refuse": false,
-      "split": "holdout",
+      "split": "dev",
       "verified_grounding": true,
       "verification_note": "All key facts verified in cited sources."
     },
     {
       "id": "eval_018",
-      "category": "edge_ambiguous",
-      "question": "What is the maximum number of days for bereavement leave if the employee is not a primary caregiver?",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in Singapore?",
       "expected_sources": [
-        "shore_leave_policy.md"
+        "shore_travel_expenses.txt"
       ],
       "expected_key_facts": [
-        "Bereavement leave grants 5 paid days for immediate family members (spouse, parent, child, sibling)"
+        "USD 130 per night elsewhere"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -276,6 +280,111 @@
     },
     {
       "id": "eval_019",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in London?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 130 per night elsewhere"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_020",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in Tokyo?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 130 per night elsewhere"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_021",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in Rotterdam?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 130 per night elsewhere"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_022",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (Singapore)?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 130 per night elsewhere"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_023",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (Rotterdam)?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 130 per night elsewhere"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_024",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (London)?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 130 per night elsewhere"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_025",
+      "category": "answerable",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (Tokyo)?",
+      "expected_sources": [
+        "shore_travel_expenses.txt"
+      ],
+      "expected_key_facts": [
+        "USD 130 per night elsewhere"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_026",
       "category": "answerable",
       "question": "How much is the home-office equipment stipend for hybrid employees?",
       "expected_sources": [
@@ -290,29 +399,14 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_020",
+      "id": "eval_027",
       "category": "answerable",
-      "question": "What is the maximum reimbursement for a night in a Tier-1 port city?",
-      "expected_sources": [
-        "shore_travel_expenses.txt"
-      ],
-      "expected_key_facts": [
-        "USD 130"
-      ],
-      "should_refuse": false,
-      "split": "dev",
-      "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
-    },
-    {
-      "id": "eval_021",
-      "category": "answerable",
-      "question": "How many days of paid sick leave do shore staff receive?",
+      "question": "How many days of parental leave does a primary caregiver receive?",
       "expected_sources": [
         "shore_leave_policy.md"
       ],
       "expected_key_facts": [
-        "12"
+        "26 weeks"
       ],
       "should_refuse": false,
       "split": "holdout",
@@ -320,7 +414,22 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_022",
+      "id": "eval_028",
+      "category": "answerable",
+      "question": "How many days of sick leave do shore staff receive?",
+      "expected_sources": [
+        "shore_leave_policy.md"
+      ],
+      "expected_key_facts": [
+        "12"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_029",
       "category": "answerable",
       "question": "What is the probation period for new shore hires?",
       "expected_sources": [
@@ -330,39 +439,29 @@
         "6 months"
       ],
       "should_refuse": false,
-      "split": "dev",
-      "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
-    },
-    {
-      "id": "eval_023",
-      "category": "answerable",
-      "question": "How many days of paid parental leave does a primary caregiver receive?",
-      "expected_sources": [
-        "shore_leave_policy.md"
-      ],
-      "expected_key_facts": [
-        "26 weeks"
-      ],
-      "should_refuse": false,
-      "split": "dev",
-      "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
-    },
-    {
-      "id": "eval_024",
-      "category": "answerable",
-      "question": "What is the standard notice period for senior managers?",
-      "expected_sources": [
-        "shore_leave_policy.md"
-      ],
-      "expected_key_facts": [
-        "90 days"
-      ],
-      "should_refuse": false,
       "split": "holdout",
       "verified_grounding": true,
       "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_030",
+      "category": "answerable",
+      "question": "How many days of annual leave do full-time permanent shore staff receive?",
+      "expected_sources": [
+        "shore_leave_policy.md"
+      ],
+      "expected_key_facts": [
+        "24 days"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
     }
-  ]
+  ],
+  "quota_shortfalls": {
+    "out_of_scope": 4,
+    "edge_ambiguous": 3,
+    "edge_multi_doc": 3
+  }
 }

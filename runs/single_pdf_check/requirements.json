@@ -16,7 +16,7 @@
   "unsupported_topics": [],
   "clarifying_qa": [],
   "assumptions": [
-    "The assistant is part of the library's digital circulation system and is accessible to patrons through a user interface."
+    "The assistant will be available 24/7 and will not require personal information from patrons."
   ],
   "interactive_mode": false,
   "human_approved": true

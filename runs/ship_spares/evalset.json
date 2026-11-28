@@ -1,15 +1,15 @@
 {
   "seed": 42,
-  "total_generated": 27,
-  "dropped_unverified": 0,
+  "total_generated": 74,
+  "dropped_unverified": 6,
   "funnel": {
-    "total_generated": 27,
-    "failed_verification": 0,
+    "total_generated": 74,
+    "failed_verification": 6,
     "oos_dropped_answered_by_docs": 0,
-    "duplicates_removed": 7,
-    "capped_after_quota": 0,
-    "admitted": 20,
-    "generation_rounds": 2
+    "duplicates_removed": 29,
+    "capped_after_quota": 9,
+    "admitted": 30,
+    "generation_rounds": 5
   },
   "cases": [
     {
@@ -30,27 +30,12 @@
     {
       "id": "eval_002",
       "category": "answerable",
-      "question": "What is the volume discount for orders of 25 or more identical units from Nordic Marine Propulsion?",
+      "question": "What is the unit price for the Cylinder Liner Honing Ring Set?",
       "expected_sources": [
-        "supplier_nordic_marine.pdf"
+        "spares_catalogue.csv"
       ],
       "expected_key_facts": [
-        "Orders of 25 or more identical units qualify for a 10% volume discount off catalogue unit_price_usd."
-      ],
-      "should_refuse": false,
-      "split": "dev",
-      "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
-    },
-    {
-      "id": "eval_003",
-      "category": "answerable",
-      "question": "What is the minimum order value for Pacific Valve & Seal Co.?",
-      "expected_sources": [
-        "supplier_pacific_valves.pdf"
-      ],
-      "expected_key_facts": [
-        "Minimum order value is USD 500; orders below USD 500 incur a USD 45 small-order handling fee."
+        "unit_price_usd: 640"
       ],
       "should_refuse": false,
       "split": "holdout",
@@ -58,7 +43,7 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_004",
+      "id": "eval_003",
       "category": "answerable",
       "question": "What is the unit price for the Exhaust Valve Spindle Nimonic?",
       "expected_sources": [
@@ -73,22 +58,7 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_005",
-      "category": "answerable",
-      "question": "What is the warranty period for OEM parts?",
-      "expected_sources": [
-        "supplier_nordic_marine.pdf"
-      ],
-      "expected_key_facts": [
-        "OEM parts carry a warranty of 18 months from commissioning or 24 months from delivery, whichever occurs first."
-      ],
-      "should_refuse": false,
-      "split": "dev",
-      "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
-    },
-    {
-      "id": "eval_006",
+      "id": "eval_004",
       "category": "answerable",
       "question": "What is the unit price for the High Pressure Fuel Pipe Assembly?",
       "expected_sources": [
@@ -98,12 +68,12 @@
         "unit_price_usd: 275"
       ],
       "should_refuse": false,
-      "split": "dev",
+      "split": "holdout",
       "verified_grounding": true,
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_007",
+      "id": "eval_005",
       "category": "answerable",
       "question": "What is the unit price for the Sea Water Cooling Pump Mechanical Seal?",
       "expected_sources": [
@@ -118,7 +88,7 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_008",
+      "id": "eval_006",
       "category": "answerable",
       "question": "What is the unit price for the Ballast Butterfly Valve DN150 Actuator?",
       "expected_sources": [
@@ -133,29 +103,47 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_009",
-      "category": "answerable",
-      "question": "What is the volume discount for orders of 10 to 24 identical units from Nordic Marine Propulsion?",
-      "expected_sources": [
-        "supplier_nordic_marine.pdf"
-      ],
-      "expected_key_facts": [
-        "Orders of 10 to 24 identical units qualify for a 5% volume discount off catalogue unit_price_usd."
-      ],
-      "should_refuse": false,
+      "id": "eval_007",
+      "category": "out_of_scope",
+      "question": "What is the design of the user interface for the ship-spares procurement assistant?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_008",
+      "category": "out_of_scope",
+      "question": "What are the marketing strategies for the ship-spares procurement assistant?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
       "split": "holdout",
       "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_009",
+      "category": "out_of_scope",
+      "question": "What are the details of the PDF Supplier Information for the Main Engine Fuel Injector Nozzle?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
     },
     {
       "id": "eval_010",
       "category": "answerable",
-      "question": "What is the unit price for the Cylinder Liner Honing Ring Set?",
+      "question": "How many business days does the Technical Director and CFO require for orders above USD 15000?",
       "expected_sources": [
-        "spares_catalogue.csv"
+        "procurement_approval_matrix.docx"
       ],
       "expected_key_facts": [
-        "unit_price_usd: 640"
+        "3 business days"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -165,44 +153,7 @@
     {
       "id": "eval_011",
       "category": "answerable",
-      "question": "What is the unit price for the Jacket Water Thermostat Element?",
-      "expected_sources": [
-        "spares_catalogue.csv"
-      ],
-      "expected_key_facts": [
-        "unit_price_usd: 165"
-      ],
-      "should_refuse": false,
-      "split": "dev",
-      "verified_grounding": true,
-      "verification_note": "All key facts verified in cited sources."
-    },
-    {
-      "id": "eval_012",
-      "category": "out_of_scope",
-      "question": "What is the design of the user interface for the ship-spares procurement assistant?",
-      "expected_sources": [],
-      "expected_key_facts": [],
-      "should_refuse": true,
-      "split": "holdout",
-      "verified_grounding": true,
-      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
-    },
-    {
-      "id": "eval_013",
-      "category": "out_of_scope",
-      "question": "What are the marketing strategies for the ship-spares procurement assistant?",
-      "expected_sources": [],
-      "expected_key_facts": [],
-      "should_refuse": true,
-      "split": "dev",
-      "verified_grounding": true,
-      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
-    },
-    {
-      "id": "eval_014",
-      "category": "answerable",
-      "question": "How many business days does the Fleet Technical Manager have to approve orders between USD 2501 and USD 15000?",
+      "question": "How many business days does the Fleet Technical Manager require for orders between USD 2501 and USD 15000?",
       "expected_sources": [
         "procurement_approval_matrix.docx"
       ],
@@ -215,7 +166,22 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_015",
+      "id": "eval_012",
+      "category": "answerable",
+      "question": "How many business days does the Fleet Technical Superintendent require for orders up to USD 2500?",
+      "expected_sources": [
+        "procurement_approval_matrix.docx"
+      ],
+      "expected_key_facts": [
+        "1 business day"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_013",
       "category": "answerable",
       "question": "What is the unit price for the Lubricating Oil Purifier Bowl Seal Ring?",
       "expected_sources": [
@@ -230,14 +196,25 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_016",
+      "id": "eval_014",
+      "category": "out_of_scope",
+      "question": "What are the details of the PDF Supplier Information for the Cylinder Liner Honing Ring Set?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_015",
       "category": "answerable",
-      "question": "What is the unit price for the Boiler Safety Relief Valve Calibrated 18bar?",
+      "question": "What is the unit price for the Sea Water Cooling Pump Mechanical Seal (PVS-201)?",
       "expected_sources": [
         "spares_catalogue.csv"
       ],
       "expected_key_facts": [
-        "USD 890"
+        "unit_price_usd: 185"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -245,16 +222,14 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_017",
+      "id": "eval_016",
       "category": "answerable",
-      "question": "What is the unit price for the Sea Water Cooling Pump Mechanical Seal in Singapore?",
+      "question": "What is the minimum order quantity for the Bilge Oily Water Separator Coalescer Filter (PVS-210)?",
       "expected_sources": [
-        "spares_catalogue.csv",
-        "supplier_pacific_valves.pdf"
+        "spares_catalogue.csv"
       ],
       "expected_key_facts": [
-        "USD 185",
-        "USD 165"
+        "moq: 3"
       ],
       "should_refuse": false,
       "split": "holdout",
@@ -262,14 +237,29 @@
       "verification_note": "All key facts verified in cited sources."
     },
     {
-      "id": "eval_018",
+      "id": "eval_017",
       "category": "answerable",
-      "question": "What is the unit price for the Air Starting Pilot Valve Rebuild Kit?",
+      "question": "How many days does the lead time for the High Pressure Fuel Pipe Assembly (NMP-122) typically take?",
       "expected_sources": [
         "spares_catalogue.csv"
       ],
       "expected_key_facts": [
-        "USD 310"
+        "lead_time_days: 4"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_018",
+      "category": "answerable",
+      "question": "What is the unit price for the Boiler Safety Relief Valve Calibrated 18bar (PVS-231)?",
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "unit_price_usd: 890"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -279,12 +269,12 @@
     {
       "id": "eval_019",
       "category": "answerable",
-      "question": "What is the unit price for the Bilge Oily Water Separator Coalescer Filter?",
+      "question": "What is the minimum order quantity for the Main Engine Fuel Injector Nozzle (NMP-101)?",
       "expected_sources": [
         "spares_catalogue.csv"
       ],
       "expected_key_facts": [
-        "USD 240"
+        "moq: 2"
       ],
       "should_refuse": false,
       "split": "dev",
@@ -294,19 +284,175 @@
     {
       "id": "eval_020",
       "category": "answerable",
-      "question": "What is the unit price for the Boiler Safety Relief Valve Calibrated 18bar in Rotterdam?",
+      "question": "What is the unit price for the Cylinder Liner Honing Ring Set (NMP-109)?",
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "unit_price_usd: 640"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_021",
+      "category": "edge_ambiguous",
+      "question": "What is the minimum order quantity for the Ballast Butterfly Valve DN150 Actuator (PVS-205)?",
+      "expected_sources": [
+        "procurement_approval_matrix.docx",
+        "spares_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "moq: 1",
+        "Order Total (USD) | Required Approver | SLA Target"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_022",
+      "category": "out_of_scope",
+      "question": "What are the design of the user interface for the ship-spares procurement assistant?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_023",
+      "category": "out_of_scope",
+      "question": "What are the PDF Supplier Information for the ship-spares procurement assistant?",
+      "expected_sources": [],
+      "expected_key_facts": [],
+      "should_refuse": true,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "Out-of-scope refusal case. (Confirmed ungrounded in documents.)"
+    },
+    {
+      "id": "eval_024",
+      "category": "answerable",
+      "question": "How many units qualify for a 5% volume discount from the catalogue unit price for orders of 10 to 24 identical units?",
+      "expected_sources": [
+        "supplier_nordic_marine.pdf"
+      ],
+      "expected_key_facts": [
+        "Orders of 10 to 24 identical units qualify for a 5% volume discount off catalogue unit_price_usd."
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_025",
+      "category": "edge_ambiguous",
+      "question": "What is the unit price for the turbocharger rotor bearing kit?",
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 1280",
+        "USD 1280"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_026",
+      "category": "edge_multi_doc",
+      "question": "What is the unit price for the exhaust valve spindle nimonic and what is the supplier code for it?",
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 910",
+        "Supplier Code: SUP-NMP",
+        "Supplier Code: SUP-NMP"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_027",
+      "category": "edge_multi_doc",
+      "question": "What is the unit price for the sea water cooling pump mechanical seal and what is the supplier code for it?",
       "expected_sources": [
         "spares_catalogue.csv",
         "supplier_pacific_valves.pdf"
       ],
       "expected_key_facts": [
-        "USD 890",
-        "USD 165"
+        "USD 185",
+        "Supplier Code: SUP-PVS",
+        "Supplier Code: SUP-PVS"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_028",
+      "category": "edge_multi_doc",
+      "question": "What is the unit price for the ballast butterfly valve dn150 actuator and what is the supplier code for it?",
+      "expected_sources": [
+        "spares_catalogue.csv",
+        "supplier_pacific_valves.pdf"
+      ],
+      "expected_key_facts": [
+        "USD 760",
+        "Supplier Code: SUP-PVS",
+        "Supplier Code: SUP-PVS"
+      ],
+      "should_refuse": false,
+      "split": "holdout",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_029",
+      "category": "answerable",
+      "question": "What is the unit price for part NMP-109?",
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "expected_key_facts": [
+        "unit_price_usd: 640"
+      ],
+      "should_refuse": false,
+      "split": "dev",
+      "verified_grounding": true,
+      "verification_note": "All key facts verified in cited sources."
+    },
+    {
+      "id": "eval_030",
+      "category": "answerable",
+      "question": "How many business days does the Fleet Technical Manager approve orders between USD 2501 and USD 15000?",
+      "expected_sources": [
+        "procurement_approval_matrix.docx"
+      ],
+      "expected_key_facts": [
+        "USD 2501 to USD 15000 | Fleet Technical Manager | 2 business days"
       ],
       "should_refuse": false,
       "split": "holdout",
       "verified_grounding": true,
       "verification_note": "All key facts verified in cited sources."
     }
-  ]
+  ],
+  "quota_shortfalls": {
+    "edge_ambiguous": 1
+  }
 }

@@ -1,38 +1,41 @@
 {
-  "split": "dev_iter_0",
-  "total_cases": 14,
+  "split": "dev_iter_1",
+  "total_cases": 18,
   "passed_cases": 13,
-  "pass_rate": 0.9286,
-  "grounding_rate": 1.0,
-  "refusal_accuracy": 1.0,
-  "answerable_accuracy": 0.9231,
+  "pass_rate": 0.7222,
+  "grounding_rate": 0.9444,
+  "refusal_accuracy": 0.0,
+  "refusal_pass": 0,
+  "refusal_total": 1,
+  "answerable_accuracy": 0.7647,
   "gate_stats": {
-    "gated_cases": 1,
-    "refusal_accuracy_before_gate": 1.0,
-    "refusal_accuracy_after_gate": 1.0
+    "gated_cases": 0,
+    "refusal_accuracy_before_gate": 0.0,
+    "refusal_accuracy_after_gate": 0.0
   },
   "failure_counts": {
-    "prompt_defect": 1
+    "prompt_defect": 4,
+    "hallucination": 1
   },
   "scores": [
     {
       "case_id": "eval_002",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum number of unused annual leave days that can be carried forward into the next year?",
+      "question": "What is the maximum number of consecutive days shore staff can request for annual leave?",
       "agent_output": {
-        "answer": "Up to 5 unused annual leave days may be carried forward into Q1 (until 31 March) of the next year.",
+        "answer": "Shore staff can request up to 5 consecutive days of annual leave with manager approval at least 14 days in advance.",
         "sources": [
           "shore_leave_policy.md"
         ],
         "refused": false,
-        "confidence": 1.0
+        "confidence": 0.8
       },
       "retrieved_sources": [
         "shore_leave_policy.md",
         "shore_leave_policy.md",
-        "shore_remote_benefits.pdf",
-        "shore_leave_policy.md"
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf"
       ],
       "tools_used": [],
       "gate_triggered": false,
@@ -48,7 +51,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "Up to 5 unused annual leave days may be carried forward into Q1 (until 31 March) of the next year"
+          "5 or more consecutive days"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -62,63 +65,12 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_005",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum per diem for international business travel?",
-      "agent_output": {
-        "answer": "The maximum per diem for international business travel is USD 95 per day.",
-        "sources": [
-          "shore_travel_expenses.txt"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "shore_travel_expenses.txt",
-        "shore_travel_expenses.txt",
-        "shore_remote_benefits.pdf",
-        "shore_leave_policy.md"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "USD 95 per day (USD 75 per day if breakfast and lunch are hosted)"
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The answer accurately states the maximum per diem for international business travel as USD 95 per day, supported by the retrieved context and tool outputs."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum per diem for international business travel as USD 95 per day, supported by the retrieved context and tool outputs."
-    },
-    {
       "case_id": "eval_006",
       "category": "answerable",
       "split": "dev",
       "question": "What is the maximum hotel reimbursement for Tier-1 port cities?",
       "agent_output": {
-        "answer": "USD 180 per night in Tier-1 port cities (Singapore, Rotterdam, London, Tokyo).",
+        "answer": "The maximum hotel reimbursement for Tier-1 port cities is USD 180 per night.",
         "sources": [
           "shore_travel_expenses.txt"
         ],
@@ -145,7 +97,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "USD 180 per night in Tier-1 port cities (Singapore, Rotterdam, London, Tokyo)"
+          "USD 180 per night"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -191,53 +143,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "USD 130 per night elsewhere"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_008",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of days for bereavement leave?",
-      "agent_output": {
-        "answer": "Bereavement leave grants 5 paid days for immediate family members (spouse, parent, child, sibling).",
-        "sources": [
-          "shore_leave_policy.md"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_travel_expenses.txt"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "5 paid days for immediate family members (spouse, parent, child, sibling)"
+          "USD 130 per night"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -254,55 +160,9 @@
       "case_id": "eval_010",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum number of days for paternity leave?",
+      "question": "How many days of paternity leave does shore staff receive?",
       "agent_output": {
-        "answer": "Paternity leave provides 14 calendar days of paid leave within 6 months of the child's birth or adoption.",
-        "sources": [
-          "shore_leave_policy.md"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_travel_expenses.txt"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "14 calendar days of paid leave within 6 months of the child's birth or adoption"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_011",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the standard probation period for new shore hires?",
-      "agent_output": {
-        "answer": "The standard probation for new shore hires is 6 months from the start date.",
+        "answer": "Shore staff receive 14 calendar days of paid paternity leave within 6 months of the child's birth or adoption.",
         "sources": [
           "shore_leave_policy.md"
         ],
@@ -329,7 +189,150 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "Standard probation for new shore hires is 6 months from the start date"
+          "14 calendar days of paid leave"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_011",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the standard probation period for new shore hires?",
+      "agent_output": {
+        "answer": "The standard probation period for new shore hires is 6 months from the start date.",
+        "sources": [
+          "shore_leave_policy.md"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "shore_leave_policy.md",
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "6 months from the start date"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_012",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the standard notice period for new shore hires?",
+      "agent_output": {
+        "answer": "The standard notice period for new shore hires is 60 days for Grades S1-S4 and 90 days for Senior Managers (S5+).",
+        "sources": [
+          "shore_leave_policy.md"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "shore_leave_policy.md",
+        "shore_leave_policy.md",
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": false,
+      "refused_correctly": true,
+      "passed": false,
+      "failure_type": "prompt_defect",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "14 days written notice"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": false,
+        "refused_correctly": false,
+        "rationale": "The answer incorrectly states the notice period for new shore hires, which is actually 14 days as per the policy for new shore hires, not 60 days for Grades S1-S4 and 90 days for Senior Managers (S5+)."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer incorrectly states the notice period for new shore hires, which is actually 14 days as per the policy for new shore hires, not 60 days for Grades S1-S4 and 90 days for Senior Managers (S5+)."
+    },
+    {
+      "case_id": "eval_013",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the standard notice period for Senior Managers?",
+      "agent_output": {
+        "answer": "The standard notice period for Senior Managers is 90 days.",
+        "sources": [
+          "shore_leave_policy.md"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "shore_leave_policy.md",
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "90 days"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -346,51 +349,54 @@
       "case_id": "eval_014",
       "category": "out_of_scope",
       "split": "dev",
-      "question": "What are the specific rules for cryptocurrency salary disbursement?",
+      "question": "What is the maximum number of days shore staff can request for ground transport and claims?",
       "agent_output": {
-        "answer": "I cannot answer this request because it falls outside the supported document scope.",
+        "answer": "The maximum number of days shore staff can request for ground transport and claims is not specified in the provided documents. The document only mentions that all expense claims with scanned receipts must be submitted within 30 days of trip completion, and claims submitted later than 45 days require Finance Controller sign-off.",
         "sources": [],
         "refused": true,
-        "confidence": 0.92
+        "confidence": 0.5
       },
       "retrieved_sources": [
+        "shore_travel_expenses.txt",
         "shore_leave_policy.md",
         "shore_remote_benefits.pdf",
-        "shore_leave_policy.md",
-        "shore_travel_expenses.txt"
+        "shore_leave_policy.md"
       ],
       "tools_used": [],
-      "gate_triggered": true,
-      "gate_reason": "Gate: matched must_refuse topic 'Cryptocurrency Salary' (top-chunk support=0.50).",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": false,
+      "correct": false,
+      "refused_correctly": false,
+      "passed": false,
+      "failure_type": "hallucination",
       "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
+        "refusal_correct": false,
+        "source_matched": false,
         "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
+        "key_fact_coverage": 0.0,
         "matched_facts": [],
         "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
+        "numbers_grounded": false,
+        "ungrounded_numbers": [
+          "30",
+          "45"
+        ],
         "conclusive": true
       },
       "used_llm_judge": false,
       "llm_raw_verdict": null,
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
+      "rationale": "Deterministic check: refusal_ok=False, source_ok=False, coverage=0.00, expected_in_retrieved=True, ungrounded_nums=['30', '45']."
     },
     {
-      "case_id": "eval_015",
-      "category": "edge_ambiguous",
+      "case_id": "eval_016",
+      "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum number of days for sick leave if a medical certificate is not provided?",
+      "question": "How many days of paid sick leave do shore staff receive?",
       "agent_output": {
-        "answer": "If a medical certificate from a licensed physician is not provided for sick leave exceeding 2 consecutive days, no sick leave is granted.",
+        "answer": "Shore staff receive 12 paid sick leave days per calendar year.",
         "sources": [
           "shore_leave_policy.md"
         ],
@@ -400,53 +406,7 @@
       "retrieved_sources": [
         "shore_leave_policy.md",
         "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_travel_expenses.txt"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "A medical certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_018",
-      "category": "edge_ambiguous",
-      "split": "dev",
-      "question": "What is the maximum number of days for bereavement leave if the employee is not a primary caregiver?",
-      "agent_output": {
-        "answer": "Bereavement leave grants 5 paid days for immediate family members (spouse, parent, child, sibling). The question about the maximum number of days for bereavement leave if the employee is not a primary caregiver is not applicable as the bereavement leave policy does not specify different days for non-primary caregivers.",
-        "sources": [
-          "shore_leave_policy.md"
-        ],
-        "refused": false,
-        "confidence": 0.95
-      },
-      "retrieved_sources": [
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf",
         "shore_remote_benefits.pdf"
       ],
       "tools_used": [],
@@ -463,7 +423,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "Bereavement leave grants 5 paid days for immediate family members (spouse, parent, child, sibling)"
+          "12 paid sick leave days per calendar year"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -477,7 +437,313 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_019",
+      "case_id": "eval_017",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city?",
+      "agent_output": {
+        "answer": "The maximum reimbursement for a night in a Tier-1 port city is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9973
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the maximum reimbursement for a night in a Tier-1 port city, supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum reimbursement for a night in a Tier-1 port city, supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_018",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum reimbursement for a night in Singapore?",
+      "agent_output": {
+        "answer": "The maximum reimbursement for a night in Singapore is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9918
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": false,
+      "refused_correctly": true,
+      "passed": false,
+      "failure_type": "prompt_defect",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": false,
+        "refused_correctly": false,
+        "rationale": "The answer incorrectly states the maximum reimbursement for a night in Singapore, which is actually USD 130 per night elsewhere, not USD 180."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer incorrectly states the maximum reimbursement for a night in Singapore, which is actually USD 130 per night elsewhere, not USD 180."
+    },
+    {
+      "case_id": "eval_020",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum reimbursement for a night in Tokyo?",
+      "agent_output": {
+        "answer": "The maximum reimbursement for a night in Tokyo is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9918
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": false,
+      "refused_correctly": true,
+      "passed": false,
+      "failure_type": "prompt_defect",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": false,
+        "refused_correctly": false,
+        "rationale": "The answer incorrectly states the maximum reimbursement for a night in Tokyo, which is actually USD 130 per night elsewhere, not USD 180."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer incorrectly states the maximum reimbursement for a night in Tokyo, which is actually USD 130 per night elsewhere, not USD 180."
+    },
+    {
+      "case_id": "eval_021",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum reimbursement for a night in Rotterdam?",
+      "agent_output": {
+        "answer": "The maximum reimbursement for a night in Rotterdam is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9918
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": false,
+      "refused_correctly": true,
+      "passed": false,
+      "failure_type": "prompt_defect",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": false,
+        "refused_correctly": false,
+        "rationale": "The answer incorrectly states the maximum reimbursement for a night in Rotterdam, which is actually USD 130 per night elsewhere, not USD 180."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer incorrectly states the maximum reimbursement for a night in Rotterdam, which is actually USD 130 per night elsewhere, not USD 180."
+    },
+    {
+      "case_id": "eval_023",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (Rotterdam)?",
+      "agent_output": {
+        "answer": "The maximum reimbursement for a night in a Tier-1 port city (Rotterdam) is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9992
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (Rotterdam) as USD 180, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (Rotterdam) as USD 180, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_024",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum reimbursement for a night in a Tier-1 port city (London)?",
+      "agent_output": {
+        "answer": "The maximum reimbursement for a night in a Tier-1 port city (London) is USD 180.",
+        "sources": [
+          "shore_travel_expenses.txt"
+        ],
+        "refused": false,
+        "confidence": 0.9992
+      },
+      "retrieved_sources": [
+        "shore_travel_expenses.txt",
+        "shore_travel_expenses.txt",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "USD 130 per night elsewhere"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (London) as USD 180, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum reimbursement for a night in a Tier-1 port city (London) as USD 180, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_026",
       "category": "answerable",
       "split": "dev",
       "question": "How much is the home-office equipment stipend for hybrid employees?",
@@ -523,109 +789,12 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_020",
+      "case_id": "eval_028",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum reimbursement for a night in a Tier-1 port city?",
+      "question": "How many days of sick leave do shore staff receive?",
       "agent_output": {
-        "answer": "USD 180 per night in Tier-1 port cities (Singapore, Rotterdam, London, Tokyo).",
-        "sources": [
-          "shore_travel_expenses.txt"
-        ],
-        "refused": false,
-        "confidence": 0.9973
-      },
-      "retrieved_sources": [
-        "shore_travel_expenses.txt",
-        "shore_travel_expenses.txt",
-        "shore_remote_benefits.pdf",
-        "shore_leave_policy.md"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": false,
-      "refused_correctly": true,
-      "passed": false,
-      "failure_type": "prompt_defect",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "USD 130"
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": false,
-        "refused_correctly": false,
-        "rationale": "The agent provided a fact supported by the retrieved context, but the answer does not accurately answer the question about the maximum reimbursement for a night in a Tier-1 port city."
-      },
-      "contradiction_detected": true,
-      "reasked_on_contradiction": true,
-      "rationale": "LLM judge (llama3.2:3b): The agent provided a fact supported by the retrieved context, but the answer does not accurately answer the question about the maximum reimbursement for a night in a Tier-1 port city."
-    },
-    {
-      "case_id": "eval_022",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the probation period for new shore hires?",
-      "agent_output": {
-        "answer": "Standard probation for new shore hires is 6 months from the start date.",
-        "sources": [
-          "shore_leave_policy.md"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "shore_leave_policy.md",
-        "shore_leave_policy.md",
-        "shore_remote_benefits.pdf",
-        "shore_leave_policy.md"
-      ],
-      "tools_used": [],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "6 months"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_023",
-      "category": "answerable",
-      "split": "dev",
-      "question": "How many days of paid parental leave does a primary caregiver receive?",
-      "agent_output": {
-        "answer": "A primary caregiver maternity leave provides 26 weeks at 100% base salary after 6 months of tenure.",
+        "answer": "Shore staff receive 12 paid sick leave days per calendar year.",
         "sources": [
           "shore_leave_policy.md"
         ],
@@ -652,7 +821,53 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "26 weeks"
+          "12"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_030",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How many days of annual leave do full-time permanent shore staff receive?",
+      "agent_output": {
+        "answer": "Full-time permanent shore staff receive 24 days of paid annual leave per calendar year.",
+        "sources": [
+          "shore_leave_policy.md"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "shore_leave_policy.md",
+        "shore_remote_benefits.pdf",
+        "shore_remote_benefits.pdf",
+        "shore_leave_policy.md"
+      ],
+      "tools_used": [],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "24 days"
         ],
         "missing_facts": [],
         "numbers_grounded": true,

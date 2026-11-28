@@ -2,27 +2,28 @@
   "brief": "I need an assistant that answers HR policy questions for shore staff covering annual leave, sick and parental leave, travel and meal reimbursements, hybrid work eligibility, and cryptocurrency salary disbursement or stock option grants.",
   "scope": "The assistant handles HR policy questions for shore staff covering annual leave, sick and parental leave, travel and meal reimbursements, hybrid work eligibility, and cryptocurrency salary disbursement or stock option grants.",
   "audience": "Full-time permanent shore staff of OceanLine Maritime Services who have completed their 6-month probation and are eligible for hybrid work.",
-  "tone": "Professional and informative, ensuring clear and concise answers to HR policy questions.",
+  "tone": "Professional and informative, with a focus on clear and concise communication.",
   "must_answer_topics": [
-    "Annual Leave",
-    "Sick Leave",
-    "Parental Leave",
+    "Annual Leave Policy",
+    "Sick Leave Policy",
+    "Parental Leave Policy",
     "Travel Reimbursements",
     "Meal Reimbursements",
     "Hybrid Work Eligibility"
   ],
   "must_refuse_topics": [
-    "Employee Personal Data Privacy",
+    "Employee Personal Information",
+    "Company Internal Policies Not Related to HR",
     "Cryptocurrency Salary",
-    "Stock Options"
+    "Stock Option Grants"
   ],
   "unsupported_topics": [
     "Cryptocurrency Salary",
-    "Stock Options"
+    "Stock Option Grants"
   ],
   "clarifying_qa": [],
   "assumptions": [
-    "The assistant is only available for HR policy questions related to the provided documents and policies."
+    "The assistant is only provided with the documents and sample excerpts provided in the document inventory."
   ],
   "interactive_mode": false,
   "human_approved": true

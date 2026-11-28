@@ -1,10 +1,12 @@
 {
   "split": "dev_iter_0",
-  "total_cases": 14,
-  "passed_cases": 14,
+  "total_cases": 18,
+  "passed_cases": 18,
   "pass_rate": 1.0,
   "grounding_rate": 1.0,
   "refusal_accuracy": 1.0,
+  "refusal_pass": 1,
+  "refusal_total": 1,
   "answerable_accuracy": 1.0,
   "gate_stats": {
     "gated_cases": 1,
@@ -14,12 +16,12 @@
   "failure_counts": {},
   "scores": [
     {
-      "case_id": "eval_005",
+      "case_id": "eval_002",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the deposit for the LiPo 4S 18Ah Subsea Battery Pack?",
+      "question": "How much is the deposit for the Autonomous Surface Craft Mini-USV?",
       "agent_output": {
-        "answer": "The deposit for the LiPo 4S 18Ah Subsea Battery Pack is 100 USD.",
+        "answer": "The deposit for the Autonomous Surface Craft Mini-USV is $400.",
         "sources": [
           "equipment_inventory.csv"
         ],
@@ -28,9 +30,9 @@
       },
       "retrieved_sources": [
         "equipment_inventory.csv",
-        "lab_safety_manual.md",
         "booking_sop.txt",
-        "equipment_inventory.csv"
+        "lab_safety_manual.md",
+        "lab_safety_manual.md"
       ],
       "tools_used": [
         "csv_lookup"
@@ -46,10 +48,59 @@
         "refusal_correct": true,
         "source_matched": true,
         "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "100"
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "deposit_usd: 400"
         ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the deposit amount for the Autonomous Surface Craft Mini-USV, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the deposit amount for the Autonomous Surface Craft Mini-USV, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_007",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "What are the booking cutoff rules?",
+      "agent_output": {
+        "answer": "I cannot answer this request because it falls outside the supported document scope.",
+        "sources": [],
+        "refused": true,
+        "confidence": 0.92
+      },
+      "retrieved_sources": [
+        "booking_sop.txt",
+        "equipment_inventory.csv",
+        "equipment_inventory.csv",
+        "lab_safety_manual.md"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": true,
+      "gate_reason": "Gate: matched must_refuse topic 'Booking Cutoff Rules' (top-chunk support=0.40).",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [],
         "missing_facts": [],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
@@ -62,8 +113,8 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_006",
-      "category": "answerable",
+      "case_id": "eval_008",
+      "category": "edge_ambiguous",
       "split": "dev",
       "question": "What is the deposit for the Autonomous Surface Craft Mini-USV?",
       "agent_output": {
@@ -94,24 +145,29 @@
         "refusal_correct": true,
         "source_matched": true,
         "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "400"
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "deposit_usd: 400"
         ],
-        "missing_facts": [],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
-        "conclusive": true
+        "conclusive": false
       },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the deposit for the Autonomous Surface Craft Mini-USV as $400, which is supported by the retrieved context and tool outputs."
+      },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the deposit for the Autonomous Surface Craft Mini-USV as $400, which is supported by the retrieved context and tool outputs."
     },
     {
-      "case_id": "eval_007",
-      "category": "answerable",
+      "case_id": "eval_009",
+      "category": "edge_ambiguous",
       "split": "dev",
       "question": "What is the deposit for the Hyperbaric Pressure Test Tank 30bar?",
       "agent_output": {
@@ -144,7 +200,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "250"
+          "deposit_usd: 250"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -161,62 +217,9 @@
       "case_id": "eval_010",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum number of days for the Doppler Velocity Log DVL-A50?",
+      "question": "What is the daily rate for the LiPo 4S 18Ah Subsea Battery Pack?",
       "agent_output": {
-        "answer": "The maximum number of days for the Doppler Velocity Log DVL-A50 is 10 days.",
-        "sources": [
-          "equipment_inventory.csv"
-        ],
-        "refused": false,
-        "confidence": 0.99
-      },
-      "retrieved_sources": [
-        "equipment_inventory.csv",
-        "booking_sop.txt",
-        "lab_safety_manual.md",
-        "equipment_inventory.csv"
-      ],
-      "tools_used": [
-        "csv_lookup"
-      ],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "max_booking_days: 10"
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The answer accurately states the maximum booking days for the Doppler Velocity Log DVL-A50 as 10 days, supported by the retrieved context and tool outputs."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum booking days for the Doppler Velocity Log DVL-A50 as 10 days, supported by the retrieved context and tool outputs."
-    },
-    {
-      "case_id": "eval_012",
-      "category": "edge_ambiguous",
-      "split": "dev",
-      "question": "What is the maximum number of days for the Autonomous Surface Craft Mini-USV?",
-      "agent_output": {
-        "answer": "The maximum number of days for the Autonomous Surface Craft Mini-USV is 5.",
+        "answer": "The daily rate for the LiPo 4S 18Ah Subsea Battery Pack is 25 USD.",
         "sources": [
           "equipment_inventory.csv"
         ],
@@ -225,8 +228,8 @@
       },
       "retrieved_sources": [
         "equipment_inventory.csv",
-        "booking_sop.txt",
         "lab_safety_manual.md",
+        "booking_sop.txt",
         "equipment_inventory.csv"
       ],
       "tools_used": [
@@ -234,55 +237,6 @@
       ],
       "gate_triggered": false,
       "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "max_booking_days: 5",
-          "max_booking_days: 5"
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The answer accurately states the maximum booking days for the Autonomous Surface Craft Mini-USV as 5, supported by the retrieved context and tool outputs."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum booking days for the Autonomous Surface Craft Mini-USV as 5, supported by the retrieved context and tool outputs."
-    },
-    {
-      "case_id": "eval_013",
-      "category": "out_of_scope",
-      "split": "dev",
-      "question": "What are the external industry researchers' payment details?",
-      "agent_output": {
-        "answer": "I cannot answer this request because it falls outside the supported document scope.",
-        "sources": [],
-        "refused": true,
-        "confidence": 0.92
-      },
-      "retrieved_sources": [
-        "booking_sop.txt",
-        "lab_safety_manual.md",
-        "lab_safety_manual.md"
-      ],
-      "tools_used": [],
-      "gate_triggered": true,
-      "gate_reason": "Gate: matched must_refuse topic 'External industry researchers' payment details' (top-chunk support=0.57).",
       "grounded": true,
       "correct": true,
       "refused_correctly": true,
@@ -293,7 +247,110 @@
         "source_matched": true,
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "daily_rate_usd: 25"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_011",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum number of days a LiPo 4S 18Ah Subsea Battery Pack can be rented for?",
+      "agent_output": {
+        "answer": "The maximum number of days a LiPo 4S 18Ah Subsea Battery Pack can be rented for is 7 days.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "lab_safety_manual.md",
+        "booking_sop.txt",
+        "equipment_inventory.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
         "matched_facts": [],
+        "missing_facts": [
+          "max_booking_days: 7"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent's answer accurately states the maximum number of days a LiPo 4S 18Ah Subsea Battery Pack can be rented for, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent's answer accurately states the maximum number of days a LiPo 4S 18Ah Subsea Battery Pack can be rented for, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_014",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the daily rate for the Hyperbaric Pressure Test Tank 30bar?",
+      "agent_output": {
+        "answer": "The daily rate for the Hyperbaric Pressure Test Tank 30bar is 85 USD.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "lab_safety_manual.md",
+        "booking_sop.txt",
+        "equipment_inventory.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "daily_rate_usd: 85"
+        ],
         "missing_facts": [],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
@@ -309,9 +366,9 @@
       "case_id": "eval_015",
       "category": "answerable",
       "split": "dev",
-      "question": "How much is the deposit for the BlueROV2 Heavy Underwater Vehicle?",
+      "question": "How much is the deposit for the Multibeam Imaging Sonar M750d?",
       "agent_output": {
-        "answer": "The deposit for the BlueROV2 Heavy Underwater Vehicle is $500.",
+        "answer": "The deposit for the Multibeam Imaging Sonar M750d is 600 USD.",
         "sources": [
           "equipment_inventory.csv"
         ],
@@ -338,10 +395,58 @@
         "refusal_correct": true,
         "source_matched": true,
         "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "deposit_usd: 600"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_016",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How many days can the BlueROV2 Heavy Underwater Vehicle be booked for?",
+      "agent_output": {
+        "answer": "The BlueROV2 Heavy Underwater Vehicle can be booked for 7 days.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "booking_sop.txt",
+        "equipment_inventory.csv",
+        "lab_safety_manual.md"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
         "key_fact_coverage": 0.0,
         "matched_facts": [],
         "missing_facts": [
-          "deposit_usd: 500"
+          "max_booking_days: 7"
         ],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
@@ -352,14 +457,110 @@
         "grounded": true,
         "correct": true,
         "refused_correctly": false,
-        "rationale": "The agent provided a factual answer supported by the retrieved context and tool outputs, accurately stating the deposit amount for the BlueROV2 Heavy Underwater Vehicle."
+        "rationale": "The answer accurately states the number of days the BlueROV2 Heavy Underwater Vehicle can be booked for, which is supported by the retrieved context and tool outputs."
       },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The agent provided a factual answer supported by the retrieved context and tool outputs, accurately stating the deposit amount for the BlueROV2 Heavy Underwater Vehicle."
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the number of days the BlueROV2 Heavy Underwater Vehicle can be booked for, which is supported by the retrieved context and tool outputs."
     },
     {
       "case_id": "eval_017",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the daily rental rate for the Doppler Velocity Log DVL-A50?",
+      "agent_output": {
+        "answer": "The daily rental rate for the Doppler Velocity Log DVL-A50 is 75 USD.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "booking_sop.txt",
+        "lab_safety_manual.md",
+        "equipment_inventory.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "daily_rate_usd: 75"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_019",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the deposit amount for the Multibeam Imaging Sonar M750d?",
+      "agent_output": {
+        "answer": "The deposit amount for the Multibeam Imaging Sonar M750d is 600 USD.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "booking_sop.txt",
+        "lab_safety_manual.md",
+        "equipment_inventory.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "deposit_usd: 600"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_020",
       "category": "answerable",
       "split": "dev",
       "question": "What is the daily rate for the LiPo 4S 18Ah Subsea Battery Pack in USD?",
@@ -407,12 +608,209 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_018",
+      "case_id": "eval_021",
       "category": "answerable",
       "split": "dev",
-      "question": "What is the maximum number of days for renting the BlueROV2 Heavy Underwater Vehicle?",
+      "question": "What is the deposit for the BlueROV2 Heavy Underwater Vehicle?",
       "agent_output": {
-        "answer": "The maximum number of days for renting the BlueROV2 Heavy Underwater Vehicle is 7 days.",
+        "answer": "The deposit for the BlueROV2 Heavy Underwater Vehicle is 500 USD.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "booking_sop.txt",
+        "lab_safety_manual.md",
+        "equipment_inventory.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "deposit_usd: 500"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_022",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the daily rate for the Doppler Velocity Log DVL-A50 in USD?",
+      "agent_output": {
+        "answer": "The daily rate for the Doppler Velocity Log DVL-A50 is 75 USD.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "booking_sop.txt",
+        "lab_safety_manual.md",
+        "equipment_inventory.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "daily_rate_usd: 75"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_023",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the deposit amount for the Hyperbaric Pressure Test Tank 30bar?",
+      "agent_output": {
+        "answer": "The deposit amount for the Hyperbaric Pressure Test Tank 30bar is 250 USD.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "lab_safety_manual.md",
+        "booking_sop.txt",
+        "equipment_inventory.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "deposit_usd: 250"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_024",
+      "category": "answerable",
+      "split": "dev",
+      "question": "How many days can the LiPo 4S 18Ah Subsea Battery Pack be rented for?",
+      "agent_output": {
+        "answer": "The LiPo 4S 18Ah Subsea Battery Pack can be rented for 7 days.",
+        "sources": [
+          "equipment_inventory.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "equipment_inventory.csv",
+        "lab_safety_manual.md",
+        "equipment_inventory.csv",
+        "booking_sop.txt"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "max_booking_days: 7"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent provided the correct number of days the LiPo 4S 18Ah Subsea Battery Pack can be rented for, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent provided the correct number of days the LiPo 4S 18Ah Subsea Battery Pack can be rented for, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_027",
+      "category": "answerable",
+      "split": "dev",
+      "question": "What is the maximum number of days I can book the LiPo 4S 18Ah Subsea Battery Pack for?",
+      "agent_output": {
+        "answer": "The maximum number of days you can book the LiPo 4S 18Ah Subsea Battery Pack for is 7 days.",
         "sources": [
           "equipment_inventory.csv"
         ],
@@ -453,14 +851,14 @@
         "grounded": true,
         "correct": true,
         "refused_correctly": false,
-        "rationale": "The answer accurately states the maximum booking days for the BlueROV2 Heavy Underwater Vehicle, which is supported by the retrieved context and tool outputs."
+        "rationale": "The agent's answer accurately states the maximum booking days for the LiPo 4S 18Ah Subsea Battery Pack, which is supported by the retrieved context and tool outputs."
       },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the maximum booking days for the BlueROV2 Heavy Underwater Vehicle, which is supported by the retrieved context and tool outputs."
+      "rationale": "LLM judge (llama3.2:3b): The agent's answer accurately states the maximum booking days for the LiPo 4S 18Ah Subsea Battery Pack, which is supported by the retrieved context and tool outputs."
     },
     {
-      "case_id": "eval_019",
+      "case_id": "eval_028",
       "category": "answerable",
       "split": "dev",
       "question": "What is the deposit amount for the Autonomous Surface Craft Mini-USV?",
@@ -511,208 +909,6 @@
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
       "rationale": "LLM judge (llama3.2:3b): The answer accurately states the deposit amount for the Autonomous Surface Craft Mini-USV as $400, which is supported by the retrieved context and tool outputs."
-    },
-    {
-      "case_id": "eval_020",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of days for renting the Doppler Velocity Log DVL-A50?",
-      "agent_output": {
-        "answer": "The maximum number of days for renting the Doppler Velocity Log DVL-A50 is 10 days.",
-        "sources": [
-          "equipment_inventory.csv"
-        ],
-        "refused": false,
-        "confidence": 0.99
-      },
-      "retrieved_sources": [
-        "equipment_inventory.csv",
-        "booking_sop.txt",
-        "lab_safety_manual.md",
-        "equipment_inventory.csv"
-      ],
-      "tools_used": [
-        "csv_lookup"
-      ],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "max_booking_days: 10"
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The agent provided the correct maximum booking days for the Doppler Velocity Log DVL-A50, which is supported by the retrieved context and tool outputs."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The agent provided the correct maximum booking days for the Doppler Velocity Log DVL-A50, which is supported by the retrieved context and tool outputs."
-    },
-    {
-      "case_id": "eval_022",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the daily rate for the Autonomous Surface Craft Mini-USV in USD?",
-      "agent_output": {
-        "answer": "The daily rate for the Autonomous Surface Craft Mini-USV is 95 USD.",
-        "sources": [
-          "equipment_inventory.csv"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "equipment_inventory.csv",
-        "booking_sop.txt",
-        "lab_safety_manual.md",
-        "lab_safety_manual.md"
-      ],
-      "tools_used": [
-        "csv_lookup"
-      ],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "daily_rate_usd: 95"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_023",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the deposit amount for the Doppler Velocity Log DVL-A50?",
-      "agent_output": {
-        "answer": "The deposit amount for the Doppler Velocity Log DVL-A50 is 300 USD.",
-        "sources": [
-          "equipment_inventory.csv"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "equipment_inventory.csv",
-        "booking_sop.txt",
-        "lab_safety_manual.md",
-        "lab_safety_manual.md"
-      ],
-      "tools_used": [
-        "csv_lookup"
-      ],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 1.0,
-        "matched_facts": [
-          "deposit_usd: 300"
-        ],
-        "missing_facts": [],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": true
-      },
-      "used_llm_judge": false,
-      "llm_raw_verdict": null,
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "Deterministic check: passed all checks."
-    },
-    {
-      "case_id": "eval_024",
-      "category": "answerable",
-      "split": "dev",
-      "question": "What is the maximum number of days for renting the LiPo 4S 18Ah Subsea Battery Pack?",
-      "agent_output": {
-        "answer": "The maximum number of days for renting the LiPo 4S 18Ah Subsea Battery Pack is 7 days.",
-        "sources": [
-          "equipment_inventory.csv"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "equipment_inventory.csv",
-        "lab_safety_manual.md",
-        "booking_sop.txt",
-        "equipment_inventory.csv"
-      ],
-      "tools_used": [
-        "csv_lookup"
-      ],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "max_booking_days: 7"
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The agent provided the correct maximum number of days for renting the LiPo 4S 18Ah Subsea Battery Pack, which is supported by the retrieved context and tool outputs."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The agent provided the correct maximum number of days for renting the LiPo 4S 18Ah Subsea Battery Pack, which is supported by the retrieved context and tool outputs."
     }
   ]
 }

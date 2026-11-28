@@ -71,22 +71,15 @@
       "reason": "Supported (quote-verified: \"Orders exceeding USD 5000 require at least 3 competitive supplier quotes unless \"; coverage=0.36, overlap=0.33)."
     },
     {
-      "topic": "Supplier PDFs",
-      "best_score": 0.7739,
-      "matched_sources": [
-        "supplier_nordic_marine.pdf",
-        "supplier_pacific_valves.pdf",
-        "procurement_approval_matrix.docx"
-      ],
-      "matched_excerpts": [
-        "[Page 1] Supplier Commercial Terms: Nordic Marine Propulsion (SUP-NMP) Supplier Code: SUP-NMP | Primary Hub: Rotterdam & Hamburg 1. Volume Discount Tiers Orders of 10 to 24 identic",
-        "[Page 1] Supplier Commercial Terms: Pacific Valve & Seal Co. (SUP-PVS) Supplier Code: SUP-PVS | Primary Hub: Singapore & Rotterdam 1. Delivery SLA and Minimum Order Standard port d"
-      ],
-      "supported": true,
-      "reason": "Supported deterministically (coverage=0.77, overlap=1.00, tfidf=0.10)."
+      "topic": "PDF Supplier Information",
+      "best_score": 0.5572,
+      "matched_sources": [],
+      "matched_excerpts": [],
+      "supported": false,
+      "reason": "Unsupported gap (The excerpts do not cover any rules, figures, or procedures related to Supplier Information. coverage=0.56, overlap=0.67)."
     },
     {
-      "topic": "Approval Matrix DOCX",
+      "topic": "DOCX Approval Matrix",
       "best_score": 0.8941,
       "matched_sources": [
         "procurement_approval_matrix.docx"
@@ -105,8 +98,9 @@
     "Supplier Lead Times",
     "Surcharges",
     "Approval Thresholds",
-    "Supplier PDFs",
-    "Approval Matrix DOCX"
+    "DOCX Approval Matrix"
   ],
-  "unsupported_topics": []
+  "unsupported_topics": [
+    "PDF Supplier Information"
+  ]
 }

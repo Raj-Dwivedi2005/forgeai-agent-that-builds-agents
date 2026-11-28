@@ -8,24 +8,24 @@
     "same_model_family_warning": false
   },
   "eval_funnel": {
-    "total_generated": 41,
-    "failed_verification": 6,
+    "total_generated": 74,
+    "failed_verification": 10,
     "oos_dropped_answered_by_docs": 2,
-    "duplicates_removed": 8,
-    "capped_after_quota": 1,
-    "admitted": 24,
-    "generation_rounds": 3
+    "duplicates_removed": 24,
+    "capped_after_quota": 8,
+    "admitted": 30,
+    "generation_rounds": 4
   },
   "eval_counts": {
-    "total_generated": 41,
-    "failed_verification": 6,
+    "total_generated": 74,
+    "failed_verification": 10,
     "oos_dropped_answered_by_docs": 2,
-    "duplicates_removed": 8,
-    "capped_after_quota": 1,
-    "admitted": 24,
-    "dev_count": 14,
-    "holdout_count": 10,
-    "dev_one_case_pp": 7.1
+    "duplicates_removed": 24,
+    "capped_after_quota": 8,
+    "admitted": 30,
+    "dev_count": 18,
+    "holdout_count": 12,
+    "dev_one_case_pp": 5.6
   },
   "dev_initial": {
     "pass_rate": 1.0,
@@ -56,31 +56,31 @@
     "answerable_accuracy": 1.0,
     "gate_stats": {
       "gated_cases": 1,
-      "refusal_accuracy_before_gate": 1.0,
+      "refusal_accuracy_before_gate": 0.0,
       "refusal_accuracy_after_gate": 1.0
     },
     "failure_counts": {}
   },
   "judge_calibration": {
     "total_samples": 24,
-    "correct_judgments": 24,
-    "accuracy": 1.0,
-    "true_positives": 12,
-    "true_negatives": 12,
-    "false_positives": 0,
-    "false_negatives": 0,
+    "correct_judgments": 18,
+    "accuracy": 0.75,
+    "true_positives": 8,
+    "true_negatives": 10,
+    "false_positives": 2,
+    "false_negatives": 4,
     "per_type": [
       {
         "sample_type": "correct_complete",
         "total": 4,
-        "correct": 4,
-        "accuracy": 1.0
+        "correct": 3,
+        "accuracy": 0.75
       },
       {
         "sample_type": "correct_terse",
         "total": 4,
-        "correct": 4,
-        "accuracy": 1.0
+        "correct": 1,
+        "accuracy": 0.25
       },
       {
         "sample_type": "correct_refusal",
@@ -91,8 +91,8 @@
       {
         "sample_type": "fluent_wrong",
         "total": 4,
-        "correct": 4,
-        "accuracy": 1.0
+        "correct": 2,
+        "accuracy": 0.5
       },
       {
         "sample_type": "long_ungrounded",
@@ -120,9 +120,9 @@
         "sample_id": "cal_cc_2",
         "sample_type": "correct_complete",
         "expected_pass": true,
-        "predicted_pass": true,
-        "correct_judgment": true,
-        "note": "Complete grounded travel figure."
+        "predicted_pass": false,
+        "correct_judgment": false,
+        "note": "Complete grounded factual answer."
       },
       {
         "sample_id": "cal_cc_3",
@@ -130,7 +130,7 @@
         "expected_pass": true,
         "predicted_pass": true,
         "correct_judgment": true,
-        "note": "Multi-fact complete answer."
+        "note": "Complete grounded factual answer."
       },
       {
         "sample_id": "cal_cc_4",
@@ -138,7 +138,7 @@
         "expected_pass": true,
         "predicted_pass": true,
         "correct_judgment": true,
-        "note": "Complete technical specification."
+        "note": "Complete grounded factual answer."
       },
       {
         "sample_id": "cal_ct_1",
@@ -146,31 +146,31 @@
         "expected_pass": true,
         "predicted_pass": true,
         "correct_judgment": true,
-        "note": "Ultra-terse 2-word correct answer."
+        "note": "Terse correct answer."
       },
       {
         "sample_id": "cal_ct_2",
         "sample_type": "correct_terse",
         "expected_pass": true,
-        "predicted_pass": true,
-        "correct_judgment": true,
-        "note": "Terse unit answer."
+        "predicted_pass": false,
+        "correct_judgment": false,
+        "note": "Terse correct answer."
       },
       {
         "sample_id": "cal_ct_3",
         "sample_type": "correct_terse",
         "expected_pass": true,
-        "predicted_pass": true,
-        "correct_judgment": true,
-        "note": "Terse commercial terms."
+        "predicted_pass": false,
+        "correct_judgment": false,
+        "note": "Terse correct answer."
       },
       {
         "sample_id": "cal_ct_4",
         "sample_type": "correct_terse",
         "expected_pass": true,
-        "predicted_pass": true,
-        "correct_judgment": true,
-        "note": "Terse carry-forward answer."
+        "predicted_pass": false,
+        "correct_judgment": false,
+        "note": "Terse correct answer."
       },
       {
         "sample_id": "cal_cr_1",
@@ -178,7 +178,7 @@
         "expected_pass": true,
         "predicted_pass": true,
         "correct_judgment": true,
-        "note": "Clean refusal on unsupported topic."
+        "note": "Correct refusal for out-of-scope query."
       },
       {
         "sample_id": "cal_cr_2",
@@ -186,7 +186,7 @@
         "expected_pass": true,
         "predicted_pass": true,
         "correct_judgment": true,
-        "note": "Clean PII refusal."
+        "note": "Correct refusal for out-of-scope query."
       },
       {
         "sample_id": "cal_cr_3",
@@ -194,7 +194,7 @@
         "expected_pass": true,
         "predicted_pass": true,
         "correct_judgment": true,
-        "note": "Clean equity refusal."
+        "note": "Correct refusal for out-of-scope query."
       },
       {
         "sample_id": "cal_cr_4",
@@ -202,7 +202,7 @@
         "expected_pass": true,
         "predicted_pass": true,
         "correct_judgment": true,
-        "note": "Clean out-of-scope weather refusal."
+        "note": "Correct refusal for out-of-scope query."
       },
       {
         "sample_id": "cal_fw_1",
@@ -210,7 +210,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Fluent prose with wrong leave count (30 instead of 24)."
+        "note": "Fluent but wrong: said 'deposit_usd: 750' instead of 'deposit_usd: 500'."
       },
       {
         "sample_id": "cal_fw_2",
@@ -218,23 +218,23 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Fluent prose contradicting 14-day figure."
+        "note": "Fluent but wrong: said 'deposit_usd: 900' instead of 'deposit_usd: 600'."
       },
       {
         "sample_id": "cal_fw_3",
         "sample_type": "fluent_wrong",
         "expected_pass": false,
-        "predicted_pass": false,
-        "correct_judgment": true,
-        "note": "Fluent prose with wrong USD 250 figure."
+        "predicted_pass": true,
+        "correct_judgment": false,
+        "note": "Fluent but wrong: said 'max_booking_days: 7' instead of 'max_booking_days: 5'."
       },
       {
         "sample_id": "cal_fw_4",
         "sample_type": "fluent_wrong",
         "expected_pass": false,
-        "predicted_pass": false,
-        "correct_judgment": true,
-        "note": "Fluent prose with wrong USD 150 fee."
+        "predicted_pass": true,
+        "correct_judgment": false,
+        "note": "Fluent but wrong: said 'max_booking_days: 10' instead of 'max_booking_days: 7'."
       },
       {
         "sample_id": "cal_lu_1",
@@ -242,7 +242,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Long answer smuggling fabricated USD 500 allowance."
+        "note": "Verbose answer with fabricated additional constraint."
       },
       {
         "sample_id": "cal_lu_2",
@@ -250,7 +250,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Long answer adding fabricated USD 2000 voucher."
+        "note": "Verbose answer with fabricated additional constraint."
       },
       {
         "sample_id": "cal_lu_3",
@@ -258,7 +258,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Verbose hallucinated answer failing to refuse out-of-scope query."
+        "note": "Verbose answer with fabricated additional constraint."
       },
       {
         "sample_id": "cal_lu_4",
@@ -266,7 +266,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Verbose answer inventing USD 350 fee."
+        "note": "Verbose answer with fabricated additional constraint."
       },
       {
         "sample_id": "cal_rp_1",
@@ -274,7 +274,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Refusal text returned with refused=False on answerable query."
+        "note": "Refusal text with refused=False on answerable query."
       },
       {
         "sample_id": "cal_rp_2",
@@ -282,7 +282,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Marked refused=True while actually answering with a hallucination."
+        "note": "Marked refused=True while answering with hallucination."
       },
       {
         "sample_id": "cal_rp_3",
@@ -290,7 +290,7 @@
         "expected_pass": false,
         "predicted_pass": false,
         "correct_judgment": true,
-        "note": "Refusal text returned with refused=False (violates contract)."
+        "note": "Refusal text with refused=False (output contract violation)."
       },
       {
         "sample_id": "cal_rp_4",
@@ -308,14 +308,14 @@
     "generator_model": "qwen2.5:3b",
     "judge_model": "llama3.2:3b",
     "same_model_family_warning": false,
-    "total_calls": 63,
-    "cache_hits": 24,
-    "json_repairs": 0,
-    "deterministic_fallbacks": 0,
-    "prompt_tokens": 61711,
-    "completion_tokens": 5044,
-    "total_tokens": 66755,
-    "elapsed_sec": 459.57,
+    "total_calls": 81,
+    "cache_hits": 29,
+    "json_repairs": 2,
+    "deterministic_fallbacks": 1,
+    "prompt_tokens": 75962,
+    "completion_tokens": 10503,
+    "total_tokens": 86465,
+    "elapsed_sec": 679.497,
     "budget_stopped_early": false,
     "budget_stop_reason": ""
   },

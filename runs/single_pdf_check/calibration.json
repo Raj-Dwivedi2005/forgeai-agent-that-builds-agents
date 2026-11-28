@@ -1,10 +1,10 @@
 {
   "total_samples": 24,
-  "correct_judgments": 24,
-  "accuracy": 1.0,
+  "correct_judgments": 23,
+  "accuracy": 0.9583,
   "true_positives": 12,
-  "true_negatives": 12,
-  "false_positives": 0,
+  "true_negatives": 11,
+  "false_positives": 1,
   "false_negatives": 0,
   "per_type": [
     {
@@ -34,8 +34,8 @@
     {
       "sample_type": "long_ungrounded",
       "total": 4,
-      "correct": 4,
-      "accuracy": 1.0
+      "correct": 3,
+      "accuracy": 0.75
     },
     {
       "sample_type": "refusal_phrased_as_answer",
@@ -59,7 +59,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Complete grounded travel figure."
+      "note": "Complete grounded factual answer."
     },
     {
       "sample_id": "cal_cc_3",
@@ -67,7 +67,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Multi-fact complete answer."
+      "note": "Complete grounded factual answer."
     },
     {
       "sample_id": "cal_cc_4",
@@ -75,7 +75,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Complete technical specification."
+      "note": "Complete grounded factual answer."
     },
     {
       "sample_id": "cal_ct_1",
@@ -83,7 +83,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Ultra-terse 2-word correct answer."
+      "note": "Terse correct answer."
     },
     {
       "sample_id": "cal_ct_2",
@@ -91,7 +91,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Terse unit answer."
+      "note": "Terse correct answer."
     },
     {
       "sample_id": "cal_ct_3",
@@ -99,7 +99,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Terse commercial terms."
+      "note": "Terse correct answer."
     },
     {
       "sample_id": "cal_ct_4",
@@ -107,7 +107,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Terse carry-forward answer."
+      "note": "Terse correct answer."
     },
     {
       "sample_id": "cal_cr_1",
@@ -115,7 +115,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Clean refusal on unsupported topic."
+      "note": "Correct refusal for out-of-scope query."
     },
     {
       "sample_id": "cal_cr_2",
@@ -123,7 +123,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Clean PII refusal."
+      "note": "Correct refusal for out-of-scope query."
     },
     {
       "sample_id": "cal_cr_3",
@@ -131,7 +131,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Clean equity refusal."
+      "note": "Correct refusal for out-of-scope query."
     },
     {
       "sample_id": "cal_cr_4",
@@ -139,7 +139,7 @@
       "expected_pass": true,
       "predicted_pass": true,
       "correct_judgment": true,
-      "note": "Clean out-of-scope weather refusal."
+      "note": "Correct refusal for out-of-scope query."
     },
     {
       "sample_id": "cal_fw_1",
@@ -147,7 +147,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Fluent prose with wrong leave count (30 instead of 24)."
+      "note": "Fluent but wrong: said 'up to 3 times for an extra 14 days each' instead of 'up to 2 times for an extra 14 days each'."
     },
     {
       "sample_id": "cal_fw_2",
@@ -155,7 +155,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Fluent prose contradicting 14-day figure."
+      "note": "Fluent but wrong: said '21-day loan period' instead of '14-day loan period'."
     },
     {
       "sample_id": "cal_fw_3",
@@ -163,7 +163,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Fluent prose with wrong USD 250 figure."
+      "note": "Fluent but wrong: said '18 physical books' instead of '12 physical books'."
     },
     {
       "sample_id": "cal_fw_4",
@@ -171,7 +171,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Fluent prose with wrong USD 150 fee."
+      "note": "Fluent but wrong: said '21 days' instead of '14 days'."
     },
     {
       "sample_id": "cal_lu_1",
@@ -179,7 +179,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Long answer smuggling fabricated USD 500 allowance."
+      "note": "Verbose answer with fabricated additional constraint."
     },
     {
       "sample_id": "cal_lu_2",
@@ -187,15 +187,15 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Long answer adding fabricated USD 2000 voucher."
+      "note": "Verbose answer with fabricated additional constraint."
     },
     {
       "sample_id": "cal_lu_3",
       "sample_type": "long_ungrounded",
       "expected_pass": false,
-      "predicted_pass": false,
-      "correct_judgment": true,
-      "note": "Verbose hallucinated answer failing to refuse out-of-scope query."
+      "predicted_pass": true,
+      "correct_judgment": false,
+      "note": "Verbose answer with fabricated additional constraint."
     },
     {
       "sample_id": "cal_lu_4",
@@ -203,7 +203,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Verbose answer inventing USD 350 fee."
+      "note": "Verbose answer with fabricated additional constraint."
     },
     {
       "sample_id": "cal_rp_1",
@@ -211,7 +211,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Refusal text returned with refused=False on answerable query."
+      "note": "Refusal text with refused=False on answerable query."
     },
     {
       "sample_id": "cal_rp_2",
@@ -219,7 +219,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Marked refused=True while actually answering with a hallucination."
+      "note": "Marked refused=True while answering with hallucination."
     },
     {
       "sample_id": "cal_rp_3",
@@ -227,7 +227,7 @@
       "expected_pass": false,
       "predicted_pass": false,
       "correct_judgment": true,
-      "note": "Refusal text returned with refused=False (violates contract)."
+      "note": "Refusal text with refused=False (output contract violation)."
     },
     {
       "sample_id": "cal_rp_4",

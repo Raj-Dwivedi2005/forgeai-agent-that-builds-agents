@@ -2,44 +2,47 @@
   "coverage_threshold": 0.18,
   "topics": [
     {
-      "topic": "Annual Leave",
-      "best_score": 0.9738,
+      "topic": "Annual Leave Policy",
+      "best_score": 0.9773,
       "matched_sources": [
         "shore_leave_policy.md",
-        "shore_remote_benefits.pdf"
+        "shore_remote_benefits.pdf",
+        "shore_travel_expenses.txt"
       ],
       "matched_excerpts": [
         "# OceanLine Maritime Services — Shore Staff Leave Policy (v2026.1)  ## 1. Annual Leave - Full-time permanent shore staff receive 24 days of paid annual leave per calendar year. - U",
         "cal certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days. - Bereavement leave grants 5 paid days for immediate family members (spouse, par"
       ],
       "supported": true,
-      "reason": "Supported deterministically (coverage=0.97, overlap=1.00, tfidf=0.32)."
+      "reason": "Supported deterministically (coverage=0.98, overlap=1.00, tfidf=0.31)."
     },
     {
-      "topic": "Sick Leave",
-      "best_score": 0.9386,
+      "topic": "Sick Leave Policy",
+      "best_score": 0.9548,
       "matched_sources": [
-        "shore_leave_policy.md"
+        "shore_leave_policy.md",
+        "shore_travel_expenses.txt"
       ],
       "matched_excerpts": [
         "# OceanLine Maritime Services — Shore Staff Leave Policy (v2026.1)  ## 1. Annual Leave - Full-time permanent shore staff receive 24 days of paid annual leave per calendar year. - U",
         "cal certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days. - Bereavement leave grants 5 paid days for immediate family members (spouse, par"
       ],
       "supported": true,
-      "reason": "Supported deterministically (coverage=0.94, overlap=1.00, tfidf=0.26)."
+      "reason": "Supported deterministically (coverage=0.95, overlap=1.00, tfidf=0.27)."
     },
     {
-      "topic": "Parental Leave",
-      "best_score": 0.8971,
+      "topic": "Parental Leave Policy",
+      "best_score": 0.9012,
       "matched_sources": [
-        "shore_leave_policy.md"
+        "shore_leave_policy.md",
+        "shore_travel_expenses.txt"
       ],
       "matched_excerpts": [
         "cal certificate from a licensed physician is mandatory for sick leave exceeding 2 consecutive days. - Bereavement leave grants 5 paid days for immediate family members (spouse, par",
         "# OceanLine Maritime Services — Shore Staff Leave Policy (v2026.1)  ## 1. Annual Leave - Full-time permanent shore staff receive 24 days of paid annual leave per calendar year. - U"
       ],
       "supported": true,
-      "reason": "Supported deterministically (coverage=0.90, overlap=1.00, tfidf=0.20)."
+      "reason": "Supported deterministically (coverage=0.90, overlap=1.00, tfidf=0.16)."
     },
     {
       "topic": "Travel Reimbursements",
@@ -91,24 +94,24 @@
       "reason": "Unsupported gap (The excerpts do not cover or define rules, figures, or procedures for Cryptocurrency Salary. coverage=0.42, overlap=0.50)."
     },
     {
-      "topic": "Stock Options",
-      "best_score": 0.0,
+      "topic": "Stock Option Grants",
+      "best_score": 0.5139,
       "matched_sources": [],
       "matched_excerpts": [],
       "supported": false,
-      "reason": "Unsupported gap (0% topic token match in corpus)."
+      "reason": "Unsupported gap (The provided excerpts do not cover or define rules, figures, or procedures related to Stock Option Grants. coverage=0.51, overlap=0.50)."
     }
   ],
   "supported_topics": [
-    "Annual Leave",
-    "Sick Leave",
-    "Parental Leave",
+    "Annual Leave Policy",
+    "Sick Leave Policy",
+    "Parental Leave Policy",
     "Travel Reimbursements",
     "Meal Reimbursements",
     "Hybrid Work Eligibility"
   ],
   "unsupported_topics": [
     "Cryptocurrency Salary",
-    "Stock Options"
+    "Stock Option Grants"
   ]
 }

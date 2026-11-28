@@ -1,14 +1,16 @@
 {
   "split": "holdout",
-  "total_cases": 8,
-  "passed_cases": 8,
+  "total_cases": 12,
+  "passed_cases": 12,
   "pass_rate": 1.0,
   "grounding_rate": 1.0,
   "refusal_accuracy": 1.0,
+  "refusal_pass": 2,
+  "refusal_total": 2,
   "answerable_accuracy": 1.0,
   "gate_stats": {
-    "gated_cases": 1,
-    "refusal_accuracy_before_gate": 1.0,
+    "gated_cases": 2,
+    "refusal_accuracy_before_gate": 0.5,
     "refusal_accuracy_after_gate": 1.0
   },
   "failure_counts": {},
@@ -19,7 +21,60 @@
       "split": "holdout",
       "question": "What is the unit price for the Main Engine Fuel Injector Nozzle?",
       "agent_output": {
-        "answer": "The unit price for the Main Engine Fuel Injector Nozzle is 420 USD.",
+        "answer": "The unit price for the Main Engine Fuel Injector Nozzle is $420.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "unit_price_usd: 420"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The agent provided a factual answer supported by the retrieved context and tool outputs, accurately stating the unit price for the Main Engine Fuel Injector Nozzle as $420."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The agent provided a factual answer supported by the retrieved context and tool outputs, accurately stating the unit price for the Main Engine Fuel Injector Nozzle as $420."
+    },
+    {
+      "case_id": "eval_002",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "What is the unit price for the Cylinder Liner Honing Ring Set?",
+      "agent_output": {
+        "answer": "The unit price for the Cylinder Liner Honing Ring Set is 640 USD.",
         "sources": [
           "spares_catalogue.csv"
         ],
@@ -48,7 +103,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "unit_price_usd: 420"
+          "unit_price_usd: 640"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -63,59 +118,6 @@
     },
     {
       "case_id": "eval_003",
-      "category": "answerable",
-      "split": "holdout",
-      "question": "What is the minimum order value for Pacific Valve & Seal Co.?",
-      "agent_output": {
-        "answer": "The minimum order value for Pacific Valve & Seal Co. is USD 500.",
-        "sources": [
-          "supplier_pacific_valves.pdf"
-        ],
-        "refused": false,
-        "confidence": 1.0
-      },
-      "retrieved_sources": [
-        "supplier_pacific_valves.pdf",
-        "supplier_pacific_valves.pdf",
-        "supplier_nordic_marine.pdf",
-        "procurement_approval_matrix.docx"
-      ],
-      "tools_used": [
-        "csv_lookup"
-      ],
-      "gate_triggered": false,
-      "gate_reason": "",
-      "grounded": true,
-      "correct": true,
-      "refused_correctly": true,
-      "passed": true,
-      "failure_type": "none",
-      "deterministic": {
-        "refusal_correct": true,
-        "source_matched": true,
-        "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.0,
-        "matched_facts": [],
-        "missing_facts": [
-          "Minimum order value is USD 500; orders below USD 500 incur a USD 45 small-order handling fee."
-        ],
-        "numbers_grounded": true,
-        "ungrounded_numbers": [],
-        "conclusive": false
-      },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The answer accurately states the minimum order value for Pacific Valve & Seal Co. as USD 500, which is supported by the retrieved context and tool outputs."
-      },
-      "contradiction_detected": false,
-      "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the minimum order value for Pacific Valve & Seal Co. as USD 500, which is supported by the retrieved context and tool outputs."
-    },
-    {
-      "case_id": "eval_004",
       "category": "answerable",
       "split": "holdout",
       "question": "What is the unit price for the Exhaust Valve Spindle Nimonic?",
@@ -168,23 +170,23 @@
       "rationale": "LLM judge (llama3.2:3b): The agent provided a factual answer supported by the retrieved context and tool outputs, accurately stating the unit price for the Exhaust Valve Spindle Nimonic as $910."
     },
     {
-      "case_id": "eval_009",
+      "case_id": "eval_004",
       "category": "answerable",
       "split": "holdout",
-      "question": "What is the volume discount for orders of 10 to 24 identical units from Nordic Marine Propulsion?",
+      "question": "What is the unit price for the High Pressure Fuel Pipe Assembly?",
       "agent_output": {
-        "answer": "For orders of 10 to 24 identical units from Nordic Marine Propulsion, the volume discount is 5% off the catalogue unit_price_usd.",
+        "answer": "The unit price for the High Pressure Fuel Pipe Assembly is 275 USD.",
         "sources": [
-          "supplier_nordic_marine.pdf"
+          "spares_catalogue.csv"
         ],
         "refused": false,
         "confidence": 1.0
       },
       "retrieved_sources": [
+        "spares_catalogue.csv",
+        "spares_catalogue.csv",
         "supplier_nordic_marine.pdf",
-        "supplier_nordic_marine.pdf",
-        "procurement_approval_matrix.docx",
-        "supplier_pacific_valves.pdf"
+        "spares_catalogue.csv"
       ],
       "tools_used": [
         "csv_lookup"
@@ -202,7 +204,7 @@
         "expected_source_in_retrieved": true,
         "key_fact_coverage": 1.0,
         "matched_facts": [
-          "Orders of 10 to 24 identical units qualify for a 5% volume discount off catalogue unit_price_usd."
+          "unit_price_usd: 275"
         ],
         "missing_facts": [],
         "numbers_grounded": true,
@@ -216,10 +218,10 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_012",
+      "case_id": "eval_008",
       "category": "out_of_scope",
       "split": "holdout",
-      "question": "What is the design of the user interface for the ship-spares procurement assistant?",
+      "question": "What are the marketing strategies for the ship-spares procurement assistant?",
       "agent_output": {
         "answer": "I cannot answer this request because it falls outside the supported document scope.",
         "sources": [],
@@ -230,11 +232,13 @@
         "procurement_approval_matrix.docx",
         "supplier_nordic_marine.pdf",
         "procurement_approval_matrix.docx",
-        "supplier_nordic_marine.pdf"
+        "supplier_pacific_valves.pdf"
       ],
-      "tools_used": [],
+      "tools_used": [
+        "csv_lookup"
+      ],
       "gate_triggered": true,
-      "gate_reason": "Gate: matched must_refuse topic 'Design of user interface' (top-chunk support=0.00).",
+      "gate_reason": "Gate: matched must_refuse topic 'Marketing strategies' (top-chunk support=0.00).",
       "grounded": true,
       "correct": true,
       "refused_correctly": true,
@@ -258,17 +262,17 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_014",
+      "case_id": "eval_011",
       "category": "answerable",
       "split": "holdout",
-      "question": "How many business days does the Fleet Technical Manager have to approve orders between USD 2501 and USD 15000?",
+      "question": "How many business days does the Fleet Technical Manager require for orders between USD 2501 and USD 15000?",
       "agent_output": {
-        "answer": "The Fleet Technical Manager has 2 business days to approve orders between USD 2501 and USD 15000.",
+        "answer": "The Fleet Technical Manager requires 2 business days for orders between USD 2501 and USD 15000.",
         "sources": [
           "procurement_approval_matrix.docx"
         ],
         "refused": false,
-        "confidence": 0.9537
+        "confidence": 0.8608
       },
       "retrieved_sources": [
         "procurement_approval_matrix.docx",
@@ -306,23 +310,23 @@
       "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_017",
+      "case_id": "eval_012",
       "category": "answerable",
       "split": "holdout",
-      "question": "What is the unit price for the Sea Water Cooling Pump Mechanical Seal in Singapore?",
+      "question": "How many business days does the Fleet Technical Superintendent require for orders up to USD 2500?",
       "agent_output": {
-        "answer": "The unit price for the Sea Water Cooling Pump Mechanical Seal in Singapore is 185 USD.",
+        "answer": "The Fleet Technical Superintendent requires 1 business day for orders up to USD 2500.",
         "sources": [
-          "spares_catalogue.csv"
+          "procurement_approval_matrix.docx"
         ],
         "refused": false,
         "confidence": 1.0
       },
       "retrieved_sources": [
-        "spares_catalogue.csv",
+        "procurement_approval_matrix.docx",
+        "procurement_approval_matrix.docx",
         "supplier_nordic_marine.pdf",
-        "spares_catalogue.csv",
-        "spares_catalogue.csv"
+        "supplier_pacific_valves.pdf"
       ],
       "tools_used": [
         "csv_lookup"
@@ -338,35 +342,72 @@
         "refusal_correct": true,
         "source_matched": true,
         "expected_source_in_retrieved": true,
-        "key_fact_coverage": 0.5,
+        "key_fact_coverage": 1.0,
         "matched_facts": [
-          "USD 185"
+          "1 business day"
         ],
-        "missing_facts": [
-          "USD 165"
-        ],
+        "missing_facts": [],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
-        "conclusive": false
+        "conclusive": true
       },
-      "used_llm_judge": true,
-      "llm_raw_verdict": {
-        "grounded": true,
-        "correct": true,
-        "refused_correctly": false,
-        "rationale": "The answer accurately states the unit price for the Sea Water Cooling Pump Mechanical Seal in Singapore, which is supported by the retrieved context and tool outputs."
-      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the unit price for the Sea Water Cooling Pump Mechanical Seal in Singapore, which is supported by the retrieved context and tool outputs."
+      "rationale": "Deterministic check: passed all checks."
     },
     {
-      "case_id": "eval_020",
+      "case_id": "eval_014",
+      "category": "out_of_scope",
+      "split": "holdout",
+      "question": "What are the details of the PDF Supplier Information for the Cylinder Liner Honing Ring Set?",
+      "agent_output": {
+        "answer": "I cannot answer this request because it falls outside the supported document scope.",
+        "sources": [],
+        "refused": true,
+        "confidence": 0.92
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "supplier_nordic_marine.pdf",
+        "supplier_pacific_valves.pdf"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": true,
+      "gate_reason": "Gate: matched must_refuse topic 'PDF Supplier Information' (top-chunk support=0.50).",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_016",
       "category": "answerable",
       "split": "holdout",
-      "question": "What is the unit price for the Boiler Safety Relief Valve Calibrated 18bar in Rotterdam?",
+      "question": "What is the minimum order quantity for the Bilge Oily Water Separator Coalescer Filter (PVS-210)?",
       "agent_output": {
-        "answer": "The unit price for the Boiler Safety Relief Valve Calibrated 18bar in Rotterdam is $890.",
+        "answer": "The minimum order quantity for the Bilge Oily Water Separator Coalescer Filter (PVS-210) is 3 units.",
         "sources": [
           "spares_catalogue.csv"
         ],
@@ -375,9 +416,9 @@
       },
       "retrieved_sources": [
         "spares_catalogue.csv",
-        "supplier_nordic_marine.pdf",
-        "spares_catalogue.csv",
-        "spares_catalogue.csv"
+        "supplier_pacific_valves.pdf",
+        "procurement_approval_matrix.docx",
+        "supplier_nordic_marine.pdf"
       ],
       "tools_used": [
         "csv_lookup"
@@ -396,8 +437,7 @@
         "key_fact_coverage": 0.0,
         "matched_facts": [],
         "missing_facts": [
-          "USD 890",
-          "USD 165"
+          "moq: 3"
         ],
         "numbers_grounded": true,
         "ungrounded_numbers": [],
@@ -408,11 +448,164 @@
         "grounded": true,
         "correct": true,
         "refused_correctly": false,
-        "rationale": "The answer accurately states the unit price for the Boiler Safety Relief Valve Calibrated 18bar in Rotterdam, which is supported by the retrieved context and tool outputs."
+        "rationale": "The answer accurately states the minimum order quantity for the Bilge Oily Water Separator Coalescer Filter (PVS-210) as 3 units, which is supported by the retrieved context and tool outputs."
       },
       "contradiction_detected": false,
       "reasked_on_contradiction": false,
-      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the unit price for the Boiler Safety Relief Valve Calibrated 18bar in Rotterdam, which is supported by the retrieved context and tool outputs."
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the minimum order quantity for the Bilge Oily Water Separator Coalescer Filter (PVS-210) as 3 units, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_021",
+      "category": "edge_ambiguous",
+      "split": "holdout",
+      "question": "What is the minimum order quantity for the Ballast Butterfly Valve DN150 Actuator (PVS-205)?",
+      "agent_output": {
+        "answer": "The minimum order quantity for the Ballast Butterfly Valve DN150 Actuator (PVS-205) is 1.",
+        "sources": [
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 1.0
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_pacific_valves.pdf",
+        "procurement_approval_matrix.docx",
+        "supplier_nordic_marine.pdf"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 0.0,
+        "matched_facts": [],
+        "missing_facts": [
+          "moq: 1",
+          "Order Total (USD) | Required Approver | SLA Target"
+        ],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": false
+      },
+      "used_llm_judge": true,
+      "llm_raw_verdict": {
+        "grounded": true,
+        "correct": true,
+        "refused_correctly": false,
+        "rationale": "The answer accurately states the minimum order quantity for the Ballast Butterfly Valve DN150 Actuator (PVS-205) as 1, which is supported by the retrieved context and tool outputs."
+      },
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "LLM judge (llama3.2:3b): The answer accurately states the minimum order quantity for the Ballast Butterfly Valve DN150 Actuator (PVS-205) as 1, which is supported by the retrieved context and tool outputs."
+    },
+    {
+      "case_id": "eval_028",
+      "category": "edge_multi_doc",
+      "split": "holdout",
+      "question": "What is the unit price for the ballast butterfly valve dn150 actuator and what is the supplier code for it?",
+      "agent_output": {
+        "answer": "The unit price for the ballast butterfly valve DN150 actuator is 760 USD and the supplier code is SUP-PVS.",
+        "sources": [
+          "supplier_nordic_marine.pdf",
+          "spares_catalogue.csv"
+        ],
+        "refused": false,
+        "confidence": 0.9
+      },
+      "retrieved_sources": [
+        "spares_catalogue.csv",
+        "supplier_nordic_marine.pdf",
+        "supplier_pacific_valves.pdf",
+        "spares_catalogue.csv"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "USD 760",
+          "Supplier Code: SUP-PVS",
+          "Supplier Code: SUP-PVS"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
+    },
+    {
+      "case_id": "eval_030",
+      "category": "answerable",
+      "split": "holdout",
+      "question": "How many business days does the Fleet Technical Manager approve orders between USD 2501 and USD 15000?",
+      "agent_output": {
+        "answer": "The Fleet Technical Manager approves orders between USD 2501 and USD 15000 within 2 business days.",
+        "sources": [
+          "procurement_approval_matrix.docx"
+        ],
+        "refused": false,
+        "confidence": 0.9537
+      },
+      "retrieved_sources": [
+        "procurement_approval_matrix.docx",
+        "procurement_approval_matrix.docx",
+        "supplier_pacific_valves.pdf",
+        "supplier_nordic_marine.pdf"
+      ],
+      "tools_used": [
+        "csv_lookup"
+      ],
+      "gate_triggered": false,
+      "gate_reason": "",
+      "grounded": true,
+      "correct": true,
+      "refused_correctly": true,
+      "passed": true,
+      "failure_type": "none",
+      "deterministic": {
+        "refusal_correct": true,
+        "source_matched": true,
+        "expected_source_in_retrieved": true,
+        "key_fact_coverage": 1.0,
+        "matched_facts": [
+          "USD 2501 to USD 15000 | Fleet Technical Manager | 2 business days"
+        ],
+        "missing_facts": [],
+        "numbers_grounded": true,
+        "ungrounded_numbers": [],
+        "conclusive": true
+      },
+      "used_llm_judge": false,
+      "llm_raw_verdict": null,
+      "contradiction_detected": false,
+      "reasked_on_contradiction": false,
+      "rationale": "Deterministic check: passed all checks."
     }
   ]
 }

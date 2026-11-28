@@ -9,17 +9,19 @@
     "Supplier Lead Times",
     "Surcharges",
     "Approval Thresholds",
-    "Supplier PDFs",
-    "Approval Matrix DOCX"
+    "DOCX Approval Matrix"
   ],
   "must_refuse_topics": [
     "Design of user interface",
-    "Marketing strategies"
+    "Marketing strategies",
+    "PDF Supplier Information"
   ],
-  "unsupported_topics": [],
+  "unsupported_topics": [
+    "PDF Supplier Information"
+  ],
   "clarifying_qa": [],
   "assumptions": [
-    "The system will have access to the provided files: procurement_approval_matrix.docx, spares_catalogue.csv, supplier_nordic_marine.pdf, and supplier_pacific_valves.pdf."
+    "The system will have access to the provided files: spares_catalogue.csv, procurement_approval_matrix.docx, supplier_nordic_marine.pdf, and supplier_pacific_valves.pdf."
   ],
   "interactive_mode": false,
   "human_approved": true
