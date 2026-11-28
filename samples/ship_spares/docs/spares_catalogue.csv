@@ -1,0 +1,13 @@
+part_id,part_name,engine_family,supplier_code,unit_price_usd,moq,lead_time_days,stock_status,port_warehouse
+NMP-101,Main Engine Fuel Injector Nozzle,MAN-6S50MC,SUP-NMP,420,2,5,In Stock,Rotterdam
+NMP-104,Turbocharger Rotor Bearing Kit,MAN-6S50MC,SUP-NMP,1280,1,7,In Stock,Rotterdam
+NMP-109,Cylinder Liner Honing Ring Set,MAN-7S60ME,SUP-NMP,640,2,10,Low Stock,Hamburg
+NMP-115,Exhaust Valve Spindle Nimonic,Wartsila-6L46,SUP-NMP,910,2,12,Backorder,Rotterdam
+NMP-122,High Pressure Fuel Pipe Assembly,MAN-6S50MC,SUP-NMP,275,4,4,In Stock,Singapore
+NMP-130,Jacket Water Thermostat Element,Wartsila-6L46,SUP-NMP,165,4,3,In Stock,Rotterdam
+PVS-201,Sea Water Cooling Pump Mechanical Seal,Grundfos-NK,SUP-PVS,185,2,3,In Stock,Singapore
+PVS-205,Ballast Butterfly Valve DN150 Actuator,MarineFlow-B15,SUP-PVS,760,1,5,In Stock,Singapore
+PVS-210,Bilge Oily Water Separator Coalescer Filter,OWS-Pro-50,SUP-PVS,240,3,2,In Stock,Rotterdam
+PVS-218,Air Starting Pilot Valve Rebuild Kit,Yanmar-6EY22,SUP-PVS,310,2,4,In Stock,Singapore
+PVS-224,Lubricating Oil Purifier Bowl Seal Ring,Alfa-MOPX207,SUP-PVS,95,5,2,In Stock,Rotterdam
+PVS-231,Boiler Safety Relief Valve Calibrated 18bar,Aalborg-OS,SUP-PVS,890,1,6,In Stock,Singapore

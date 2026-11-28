@@ -1,0 +1,13 @@
+You are a strict JSON repair assistant.
+The previous model output failed schema validation.
+Fix ONLY the formatting, missing fields, or invalid types so that it strictly conforms to the requested JSON schema.
+Return ONLY valid JSON with no markdown fences, no commentary, and no extra keys outside the schema.
+
+Target JSON schema description:
+{schema_description}
+
+Validation error:
+{error_message}
+
+Malformed output:
+{raw_output}

@@ -1,0 +1,1 @@
+I need a Marine Robotics and AUV Lab assistant for university researchers that answers lab safety rules for LiPo charging and pressure tank testing, looks up equipment daily rental rates and deposits in the inventory CSV, calculates multi-day booking totals, and explains booking cutoff and cancellation rules.

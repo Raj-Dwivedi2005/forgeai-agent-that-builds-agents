@@ -1,0 +1,5 @@
+Generate realistic, internal maritime HR policy documents for shore-based staff at a shipping company ("OceanLine Maritime Services"):
+1. shore_leave_policy.md: annual leave (24 days), carry-forward limit (5 days), sick leave (12 days, medical note after 2 days), maternity (26 weeks) & paternity (14 days), bereavement (5 days), probation (6 months, 14-day notice) vs confirmed (60-day notice).
+2. shore_travel_expenses.txt: domestic meal allowance (USD 45/day), international per diem (USD 95/day), Tier-1 hotel cap (USD 180/night), economy flight booking lead time (14 days), private vehicle mileage (USD 0.62/km), claim submission deadline (30 days), corporate card rules.
+3. shore_remote_benefits.pdf: hybrid work eligibility (up to 2 days/week after probation), core hours (09:30-16:00 local), home-office stipend (USD 350 every 24 months), annual medical checkup (USD 250 reimbursement), training budget (USD 1200/year with manager sign-off).
+Deliberately omit cryptocurrency payroll, stock options, and offshore seafarer rotation pay so the groundability guard flags unsupported requests.

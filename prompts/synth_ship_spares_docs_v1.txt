@@ -1,0 +1,5 @@
+Generate realistic ship-spares procurement documents for a fleet technical purchasing team:
+1. spares_catalogue.csv: 14 marine spare parts with columns part_id, part_name, engine_family, supplier_code, unit_price_usd, moq, lead_time_days, stock_status, port_warehouse.
+2. supplier_nordic_marine.pdf: supplier terms for Nordic Marine Propulsion (SUP-NMP): volume discount tiers (5% for >=10 units, 10% for >=25 units), urgent air-freight surcharge (USD 320 flat under 25 kg), payment terms (Net 45), warranty (18 months from commissioning or 24 months from delivery), hazmat packing fee (USD 95).
+3. supplier_pacific_valves.pdf: supplier terms for Pacific Valve & Seal Co. (SUP-PVS): port delivery SLA (3 business days in Singapore/Rotterdam), minimum order value (USD 500 or USD 45 handling fee), inspection certificate fee (ABS/DNV class cert USD 140), return restocking fee (15% within 14 days).
+4. procurement_approval_matrix.docx: approval thresholds (<USD 2500 Superintendent, USD 2500-15000 Fleet Manager, >USD 15000 Technical Director), emergency drydock bypass rule, mandatory 3-quote rule above USD 5000.

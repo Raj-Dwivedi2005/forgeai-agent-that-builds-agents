@@ -1,0 +1,7 @@
+asset_id,item_name,daily_rate_usd,max_booking_days,deposit_usd,requires_cert
+AUV-01,BlueROV2 Heavy Underwater Vehicle,120,7,500,Yes
+AUV-02,Autonomous Surface Craft Mini-USV,95,5,400,Yes
+SEN-10,Doppler Velocity Log DVL-A50,75,10,300,No
+SEN-14,Multibeam Imaging Sonar M750d,140,5,600,Yes
+TNK-01,Hyperbaric Pressure Test Tank 30bar,85,3,250,Yes
+BAT-22,LiPo 4S 18Ah Subsea Battery Pack,25,7,100,No

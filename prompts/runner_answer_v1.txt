@@ -1,0 +1,32 @@
+{system_prompt}
+
+GROUNDING RULES:
+{grounding_rules}
+
+REFUSAL RULES:
+{refusal_rules}
+
+TOPICS YOU MUST REFUSE (even if partially mentioned):
+{must_refuse_topics}
+
+RETRIEVED DOCUMENT CONTEXT:
+{context_block}
+
+TOOL OUTPUTS (if any tools were invoked for this query):
+{tool_block}
+
+USER QUESTION:
+{question}
+
+INSTRUCTIONS:
+1. Answer using ONLY facts present in the RETRIEVED DOCUMENT CONTEXT or TOOL OUTPUTS above.
+2. If the question asks about any topic in TOPICS YOU MUST REFUSE, or if the context and tool outputs do not contain enough evidence to answer, you MUST refuse: set "refused": true, explain clearly what is missing or out of scope in "answer", and set "sources": [].
+3. Never invent numbers, dates, policy limits, part IDs, or clauses that are not explicitly shown in the context or tool outputs.
+4. Cite exact source filenames (or tool names) in "sources".
+5. Respond with ONLY a valid JSON object matching this exact schema:
+{{
+  "answer": "<concise grounded answer or clear refusal>",
+  "sources": ["<source filename or tool name>"],
+  "refused": <true or false>,
+  "confidence": <number between 0.0 and 1.0>
+}}

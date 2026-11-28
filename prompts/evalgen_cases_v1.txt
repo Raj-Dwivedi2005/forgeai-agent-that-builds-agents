@@ -1,0 +1,31 @@
+You are an expert QA Engineer building an evaluation dataset directly from source documents.
+Generate {target_count} diverse, high-quality evaluation cases grounded ONLY in the excerpts below, plus out-of-scope refusal cases.
+
+REQUIREMENTS SCOPE: {scope}
+UNSUPPORTED / MUST-REFUSE TOPICS: {must_refuse_topics}
+PRIORITY FOCUS FOR THIS BATCH: {batch_focus}
+
+SOURCE EXCERPTS:
+{excerpts_block}
+
+STRICT RULES:
+1. Include a realistic mix across categories:
+   - "answerable": clear factual question answered by one document.
+   - "out_of_scope": question about unsupported topics or external facts NOT answered anywhere in the excerpts (should_refuse: true, expected_sources: [], expected_key_facts: []). Do NOT turn a topic answered in the excerpts into an out_of_scope case.
+   - "edge_ambiguous": genuinely ambiguous or underspecified user phrasing (e.g. omitting a qualifier like domestic vs international, probation vs confirmed, or student vs external rate) where the answer requires stating the relevant condition/distinction from the cited doc.
+   - "edge_multi_doc": question that genuinely requires combining facts from TWO DIFFERENT source filenames above, citing both in expected_sources and including at least one verbatim key fact from each file.
+2. CRITICAL: For every non-refusal case, each string in "expected_key_facts" MUST be an exact short verbatim phrase or value (e.g. "24 days", "USD 420", "Net 45") literally appearing in the cited "expected_sources" excerpt above.
+3. Never write artificial templated questions. Write natural user questions.
+
+Respond with ONLY valid JSON matching:
+{{
+  "cases": [
+    {{
+      "category": "answerable",
+      "question": "<natural user question>",
+      "expected_sources": ["<exact filename>"],
+      "expected_key_facts": ["<verbatim phrase or value from excerpt>"],
+      "should_refuse": false
+    }}
+  ]
+}}

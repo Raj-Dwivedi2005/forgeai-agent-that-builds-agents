@@ -1,0 +1,1 @@
+I need a public library circulation desk assistant for patrons that answers rules on book borrowing limits, late overdue fines, room reservation hours, and digital e-book holds.

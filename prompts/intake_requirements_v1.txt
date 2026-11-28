@@ -1,0 +1,23 @@
+You are an AI Systems Architect producing a structured requirements specification.
+Given the brief, document inventory, and clarifying Q&A (or non-interactive mode), produce a clean, domain-agnostic requirements object.
+
+BRIEF:
+{brief}
+
+DOCUMENT INVENTORY & SAMPLE EXCERPTS:
+{doc_summary}
+
+CLARIFYING Q&A:
+{qa_block}
+
+MODE: {mode_note}
+
+Respond with ONLY valid JSON matching:
+{{
+  "scope": "<one-sentence summary of what the assistant handles>",
+  "audience": "<target end users>",
+  "tone": "<desired communication style>",
+  "must_answer_topics": ["<topic 1>", "<topic 2>"],
+  "must_refuse_topics": ["<out-of-scope topic 1>"],
+  "assumptions": ["<explicit assumption made>"]
+}}

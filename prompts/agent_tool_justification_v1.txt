@@ -1,0 +1,25 @@
+You are selecting tools for a domain assistant from a strict tool registry.
+Attach ONLY the tools that the brief and documents actually need.
+Do NOT attach a tool just because it exists. An HR policy assistant does NOT need a weather tool.
+
+USER BRIEF:
+{brief}
+
+DOCUMENT TYPES PRESENT:
+{doc_summary}
+
+CANDIDATE TOOLS (already filtered by deterministic domain rules):
+{candidate_tools_json}
+
+For each tool you decide to attach, provide a concise, specific ONE-LINE justification grounded in the brief.
+If no tools are needed, return an empty list.
+
+Respond with ONLY valid JSON matching:
+{{
+  "selected_tools": [
+    {{
+      "name": "<exact tool name from candidate list>",
+      "justification": "<specific one-line justification referencing the brief>"
+    }}
+  ]
+}}

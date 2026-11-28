@@ -1,0 +1,16 @@
+Extract the distinct domain topics requested in the brief as concise NOUN PHRASES (2-5 words each, e.g. "Annual Leave", "Travel Reimbursements", "LiPo Battery Charging", "Approval Thresholds").
+STRICT RULES:
+- Return ONLY clean noun-phrase topics (maximum 8 topics).
+- Do NOT include sentence fragments, pronouns ("I need"), or action verb phrases ("looks up equipment", "calculates order totals", "checks lead times"). Convert actions into noun phrases (e.g., "looks up equipment daily rental rates" -> "Equipment Rental Rates").
+- Do NOT invent topics absent from the brief, and do NOT omit any distinct domain topic in the brief.
+
+BRIEF:
+{brief}
+
+Respond with ONLY valid JSON matching:
+{{
+  "topics": [
+    "<short noun phrase 1>",
+    "<short noun phrase 2>"
+  ]
+}}

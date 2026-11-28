@@ -1,0 +1,17 @@
+You are verifying whether retrieved document excerpts actually support a requested topic.
+Answer strictly from the RETRIEVED EXCERPTS below. Do NOT guess or assume support.
+
+REQUESTED TOPIC: {topic}
+
+RETRIEVED EXCERPTS:
+{excerpts_block}
+
+If the excerpts explicitly cover or define rules, figures, or procedures for this topic, set "supported": true and copy a SHORT verbatim quote from the excerpts above into "supporting_quote".
+If the topic is NOT covered by the excerpts (for example, an unrelated or absent domain capability), set "supported": false and "supporting_quote": "".
+
+Respond with ONLY valid JSON matching:
+{{
+  "supported": <true or false>,
+  "supporting_quote": "<exact verbatim quote from excerpts or empty string>",
+  "reason": "<one concise sentence>"
+}}

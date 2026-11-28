@@ -1,0 +1,4 @@
+Generate an unseen third domain document set: University Marine Robotics & AUV Lab Safety + Equipment Booking:
+1. lab_safety_manual.md: PPE rules, LiPo battery charging rules (fireproof LiPo bag, max 1C rate, never unattended), pressure-tank test rules (max 30 bar, safety interlock), incident reporting within 2 hours.
+2. equipment_inventory.csv: 10 lab instruments and AUV components (asset_id, item_name, daily_rate_usd, max_booking_days, deposit_usd, requires_cert).
+3. booking_sop.txt: student vs external researcher rates, 48-hour advance booking cutoff, cancellation fee (50% within 24h), overnight tank lockup rules.

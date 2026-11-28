@@ -1,0 +1,1 @@
+I need a ship-spares procurement assistant for fleet technical buyers that looks up spare parts from the spares catalogue CSV, calculates order totals and volume discounts, checks supplier lead times, shipping surcharges, and approval thresholds from supplier PDFs and our approval matrix DOCX.

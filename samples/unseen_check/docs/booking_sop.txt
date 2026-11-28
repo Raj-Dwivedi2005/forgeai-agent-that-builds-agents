@@ -1,0 +1,6 @@
+MARINE ROBOTICS LAB — EQUIPMENT BOOKING SOP
+1. Internal enrolled students receive a 50% academic discount off daily_rate_usd for capstone projects.
+2. External industry researchers pay 100% of daily_rate_usd plus the refundable deposit_usd.
+3. Equipment bookings must be submitted at least 48 hours before the scheduled pickup window.
+4. Cancellations made within 24 hours of pickup incur a 50% cancellation fee on the first day's rate.
+5. All wet equipment must be freshwater-rinsed and returned to Bay-2 lockup before 18:00 on the final day.
