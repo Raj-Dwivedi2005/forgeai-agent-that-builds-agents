@@ -193,6 +193,10 @@ class EvalSet(BaseModel):
     dropped_unverified: int = 0
     funnel: EvalFunnelStats = Field(default_factory=EvalFunnelStats)
     cases: list[EvalCase] = Field(default_factory=list)
+    quota_shortfalls: dict[str, int] = Field(
+        default_factory=dict,
+        description="Per-type counts still below minimum after all generation rounds (0 = quota met).",
+    )
 
 
 FailureType = Literal["none", "retrieval_miss", "prompt_defect", "hallucination", "wrong_refusal"]
@@ -254,6 +258,8 @@ class EvalSummary(BaseModel):
     pass_rate: float
     grounding_rate: float
     refusal_accuracy: float
+    refusal_pass: int = 0
+    refusal_total: int = 0
     answerable_accuracy: float
     gate_stats: GateStats = Field(default_factory=GateStats)
     failure_counts: dict[str, int] = Field(default_factory=dict)

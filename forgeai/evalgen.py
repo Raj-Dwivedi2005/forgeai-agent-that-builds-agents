@@ -162,17 +162,43 @@ def _stratified_split(
     return assigned
 
 
+def _type_quotas(distinct_sources: list[str]) -> dict[str, int]:
+    """Return per-category minimums. edge_multi_doc requires >=2 source documents."""
+    multi_doc = len(distinct_sources) >= 2
+    return {
+        "out_of_scope": 5,
+        "edge_ambiguous": 3,
+        "edge_multi_doc": 3 if multi_doc else 0,
+    }
+
+
+def _quota_unmet(cases: list[EvalCase], quotas: dict[str, int]) -> dict[str, int]:
+    """Return categories still below their minimum."""
+    counts: dict[str, int] = defaultdict(int)
+    for c in cases:
+        counts[c.category] += 1
+    return {cat: req - counts.get(cat, 0) for cat, req in quotas.items() if counts.get(cat, 0) < req}
+
+
 def generate_eval_set(
     chunks: list[DocumentChunk],
     requirements: RequirementsDoc,
     llm: LLMClient,
     *,
     seed: int = 42,
-    max_rounds: int = 5,
+    max_rounds: int = 7,
     min_verified: int = 20,
-    max_admitted: int = 24,
+    max_admitted: int = 30,
 ) -> EvalSet:
-    """Auto-generate >=20 verified eval cases via multi-round LLM generation with exact funnel accounting."""
+    """Auto-generate >=20 verified eval cases via multi-round LLM generation with exact funnel accounting.
+
+    Per-type minimums (enforced via extra rounds if needed):
+      - out_of_scope: >=5 (plausible near-miss questions, not trivially off-topic)
+      - edge_ambiguous: >=3
+      - edge_multi_doc: >=3 when folder has >=2 documents, 0 otherwise
+    Overall: >=20 admitted cases, target 24-30.
+    If quotas cannot be met after all rounds, the shortfall is reported in the funnel.
+    """
     source_texts: dict[str, str] = defaultdict(str)
     by_src: dict[str, list[DocumentChunk]] = defaultdict(list)
     for chunk in chunks:
@@ -190,24 +216,67 @@ def generate_eval_set(
             if i < len(by_src[src]):
                 all_excerpts.append((src, by_src[src][i].text[:550]))
 
-    batch_focuses = [
-        "Balanced mix: 8 answerable, 3 out_of_scope (must refuse), 2 edge_ambiguous, 2 edge_multi_doc.",
-        "Focus on remaining facts, numeric rules, and genuinely ambiguous edge_ambiguous questions (4 answerable, 4 edge_ambiguous, 3 out_of_scope, 3 edge_multi_doc).",
-        "Focus on cross-document edge_multi_doc comparisons and out_of_scope traps absent from the documents.",
-        "Generate distinct answerable and edge_ambiguous questions on clauses not yet covered above.",
-        "Final round: generate fresh, non-duplicate answerable and out_of_scope questions from the excerpts.",
-    ]
-
     verified_cases: list[EvalCase] = []
     seen_questions: set[str] = set()
     funnel = EvalFunnelStats()
+    unmet_quota_shortfalls: dict[str, int] = {}
+
+    # Compute per-type minimums from corpus shape
+    quotas = _type_quotas(distinct_sources)
 
     for round_idx in range(max_rounds):
         if len(verified_cases) >= max_admitted:
             break
         funnel.generation_rounds += 1
 
-        # Rotate excerpt window across rounds
+        # Determine what quotas are still unmet
+        unmet = _quota_unmet(verified_cases, quotas)
+        all_quotas_met = not unmet
+        enough_overall = len(verified_cases) >= min_verified
+
+        # Break only when we have enough cases AND all type quotas are satisfied
+        if enough_overall and all_quotas_met and round_idx >= 1:
+            break
+
+        # Choose batch focus: prioritise unmet types, then fall back to general rounds
+        if unmet:
+            focus_parts = []
+            if "out_of_scope" in unmet:
+                n = unmet["out_of_scope"]
+                focus_parts.append(
+                    f"{n} more out_of_scope cases (plausible near-miss questions that share "
+                    f"vocabulary with the documents but are NOT answered by them — not trivially off-topic)"
+                )
+            if "edge_ambiguous" in unmet:
+                n = unmet["edge_ambiguous"]
+                focus_parts.append(
+                    f"{n} more edge_ambiguous cases (genuinely ambiguous phrasing, borderline scope, "
+                    f"or conditional answers)"
+                )
+            if "edge_multi_doc" in unmet:
+                n = unmet["edge_multi_doc"]
+                focus_parts.append(
+                    f"{n} more edge_multi_doc cases (key facts MUST be verified against BOTH cited "
+                    f"source documents)"
+                )
+            remaining_slots = max_admitted - len(verified_cases)
+            answerable_slots = max(0, remaining_slots - sum(unmet.values()))
+            if answerable_slots > 0:
+                focus_parts.append(
+                    f"{answerable_slots} answerable cases on specific numeric facts from the documents"
+                )
+            batch_focus = "PRIORITY: Generate " + "; and ".join(focus_parts) + "."
+        else:
+            general_focuses = [
+                "Balanced mix: 6 answerable, 2 out_of_scope, 2 edge_ambiguous, 2 edge_multi_doc.",
+                "Focus on numeric facts, conditional rules, and cross-document comparisons.",
+                "Generate fresh non-duplicate answerable and out_of_scope cases.",
+                "Focus on edge_ambiguous and edge_multi_doc cases.",
+                "Final round: generate diverse cases not yet covered.",
+            ]
+            batch_focus = general_focuses[round_idx % len(general_focuses)]
+
+        # Rotate excerpt window across rounds so each round sees different document sections
         if all_excerpts:
             offset = (round_idx * 4) % len(all_excerpts)
             rotated = all_excerpts[offset:] + all_excerpts[:offset]
@@ -221,7 +290,7 @@ def generate_eval_set(
             target_count=14,
             scope=requirements.scope,
             must_refuse_topics=", ".join(requirements.must_refuse_topics) or "(unsupported topics)",
-            batch_focus=batch_focuses[round_idx % len(batch_focuses)],
+            batch_focus=batch_focus,
             excerpts_block=excerpts_block,
         )
         resp, _ = llm.complete_structured(
@@ -229,7 +298,7 @@ def generate_eval_set(
             _GeneratedCasesResp,
             role="generator",
             temperature=0.0 if round_idx == 0 else min(0.5, 0.15 * round_idx),
-            max_tokens=1900,
+            max_tokens=2200,
             fallback_fn=lambda: _GeneratedCasesResp(cases=[]),
         )
 
@@ -281,8 +350,8 @@ def generate_eval_set(
                 )
             )
 
-        if len(verified_cases) >= min_verified and round_idx >= 1:
-            break
+    # Record any unmet quotas for honest reporting
+    unmet_quota_shortfalls = _quota_unmet(verified_cases, quotas)
 
     funnel.admitted = len(verified_cases)
     split_cases = _stratified_split(verified_cases, seed=seed)
@@ -293,4 +362,5 @@ def generate_eval_set(
         dropped_unverified=dropped_total,
         funnel=funnel,
         cases=split_cases,
+        quota_shortfalls=unmet_quota_shortfalls,
     )
