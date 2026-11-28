@@ -1,59 +1,43 @@
-## Status of Run Artifacts
-
-| Run folder | Complete? | Dev pass | Holdout pass | Judge calibration | Tools selected |
-|---|---|---|---|---|---|
-| `runs/hr_policy` | Yes | 92.9% (13/14) | 100% (10/10) | 100% (24/24) | none |
-| `runs/ship_spares` | Yes | 100% (14/14) | 100% (10/10) | 100% (24/24) | csv_lookup, calculator |
-| `runs/unseen_check` | Yes | 100% (14/14) | 100% (10/10) | 100% (24/24) | calculator, csv_lookup |
-| `runs/single_pdf_check` | Yes | 86.7% (13/15) | 100% (9/9) | 100% (24/24) | none |
-
-All four runs are complete (each has agent.yaml, evalset.json, iterations.json, scorecard.json, report.md). All scores come from the run folder named in that row and reflect the final code in this repo.
-
-The following fixes are implemented in `forgeai/` and covered by **29 pytest tests** (all passing). Some `runs/` artifacts were produced during iterative development and may predate earlier code versions:
-- Deterministic refusal gate: structured-fields-only judge verdict (LLM never overrides deterministic checks)
-- Judge contradiction detection + single re-ask (SELF-CONSISTENCY ALERT)
-- 24-case judge calibration across 6 failure types (correct_complete, correct_terse, correct_refusal, fluent_wrong, long_ungrounded, refusal_phrased_as_answer)
-- Noun-phrase topic extraction (schema-validated, fragment-filtered, no sentence fragments)
-- Morphological stem expansion for groundability coverage; CSV header + row-text indexing
-- Exact eval funnel accounting (generated -> failed_verification -> oos_dropped -> duplicates_removed -> capped -> admitted)
-- OOS label check: out_of_scope cases verified no retrieved chunk answers them
-- Non-repeating optimizer patch ladders; composite accept key to prevent regression
-
----
-## Status of Run Artifacts
-
-| Run folder | Complete? | Dev pass | Holdout pass | Judge calibration | Tools selected |
-|---|---|---|---|---|---|
-| `runs/hr_policy` | Yes | 92.9% (13/14) | 100% (10/10) | 100% (24/24) | none |
-| `runs/ship_spares` | Yes | 100% (14/14) | 100% (10/10) | 100% (24/24) | csv_lookup, calculator |
-| `runs/unseen_check` | Yes | 100% (14/14) | 100% (10/10) | 100% (24/24) | calculator, csv_lookup |
-| `runs/single_pdf_check` | Partial | n/a | n/a | n/a | n/a |
-
-`single_pdf_check` was interrupted before the optimizer stage; `report.md` and `scorecard.json` are absent. All scores above come from the named run folder and reflect the final code in this repo.
-
-The following fixes are in `forgeai/` and covered by **29 pytest tests** (all passing). Some `runs/` artifacts may predate earlier iterations of the code:
-- Deterministic refusal gate: structured-fields-only judge verdict (LLM never overrides deterministic checks)
-- Judge contradiction detection + single re-ask (SELF-CONSISTENCY ALERT)
-- 24-case judge calibration across 6 failure types
-- Noun-phrase topic extraction (schema-validated, fragment-filtered)
-- Morphological stem expansion for groundability coverage; CSV header + row indexing
-- Exact eval funnel accounting (generated -> failed_verification -> oos_dropped -> duplicates_removed -> capped -> admitted)
-- OOS label check: out_of_scope cases verified no retrieved chunk answers them
-- Non-repeating optimizer patch ladders; composite accept key to prevent regression
-
----
-# ForgeAI â€” The Agent That Builds Agents
+# ForgeAI -- The Agent That Builds Agents
 
 **ForgeAI** is an autonomous, domain-agnostic **agent factory**. Given a short plain-English brief and an arbitrary folder of reference documents (`PDF`, `TXT`, `MD`, `CSV`, `DOCX`), it:
 1. Interviews the requester (or records explicit assumptions in `--non-interactive` mode).
 2. Audits whether the documents can actually support every requested topic (**Groundability Guard**).
 3. Generates a declarative agent definition ([agent.yaml](runs/hr_policy/agent.yaml)) with system prompt, retrieval config, justified tools, and JSON output contract.
 4. Auto-generates >=20 evaluation cases directly from the documents, verifies key facts verbatim/near-verbatim against cited sources, and splits into `dev` / `holdout`.
-5. Calibrates a deterministic-first, bias-defended judge against planted known-good/known-bad answers.
+5. Calibrates a deterministic-first, bias-defended judge against 24 planted known-good/known-bad answers across 6 failure types.
 6. Runs a targeted critic-optimizer loop on `dev` (accepting only improving patches, reverting others) and grades the final agent on the untuned `holdout` split.
 7. Emits an honest [report.md](runs/hr_policy/report.md) stating what still fails and why.
 
 > **Core philosophy**: *Distrust your own pipeline and build checks that catch it lying to you.*
+
+---
+
+## Run Results (Local Ollama: `qwen2.5:3b` Generator, `llama3.2:3b` Judge)
+
+> **Honesty caveat**: All four corpora (`hr_policy`, `ship_spares`, `unseen_check`, `single_pdf_check`) were written by the same agent that built this system (via `samples/generate_samples.py`). The holdout sets are small (8-10 cases per run), so one wrong answer moves the score by 10-12 points. 100% holdout scores should be treated with appropriate suspicion. The one persistent failure is `hr_policy` dev (92.9%: 1 prompt-defect case that the optimizer did not fix across 3 iterations). Numbers below are read directly from each run's `scorecard.json` and `calibration.json`.
+
+| Run | Corpus | Tools | Groundability Guard | Admitted (dev/holdout) | Dev (init -> final) | Holdout | Judge Calibration |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **`hr_policy`** | Shore HR (MD, TXT, PDF) | none | 6 supported, **2 unsupported flagged** (Cryptocurrency Salary, Stock Options) | 24 (14/10) | **92.9% -> 92.9%** (3 iters, optimizer reverted all patches) | **100.0%** (10/10) | **100.0%** (24/24) |
+| **`ship_spares`** | Marine Spares (CSV, 2xPDF, DOCX) | csv_lookup, calculator | 7 supported, 0 unsupported | 20 (12/8) | **100.0% -> 100.0%** (0 iters needed) | **100.0%** (8/8) | **100.0%** (24/24) |
+| **`unseen_check`** | Marine Robotics AUV Lab (MD, CSV, TXT) | calculator, csv_lookup | 6 supported, **1 unsupported flagged** (Booking Cutoff Rules) | 24 (14/10) | **100.0% -> 100.0%** (0 iters needed) | **100.0%** (10/10) | **100.0%** (24/24) |
+| **`single_pdf_check`** | Public Library Circulation (single PDF) | none | 4 supported, 0 unsupported | 24 (15/9) | **86.7% -> 86.7%** (3 iters, optimizer reverted all patches) | **100.0%** (9/9) | **100.0%** (24/24) |
+
+**Refusal accuracy**: 100.0% across all runs and splits (all out-of-scope questions refused, all answerable questions answered).
+
+**Persistent failures**:
+- `hr_policy` dev: 1 prompt-defect case (13/14 pass). The optimizer ran 3 iterations and reverted all patches because no patch improved the score.
+- `single_pdf_check` dev: 2 prompt-defect cases (13/15 pass). Same situation -- 3 iterations reverted.
+
+**Eval funnel** (generated -> failed_verification -> oos_dropped -> duplicates_removed -> capped -> admitted):
+
+| Run | Generated | Failed verif | OOS dropped | Dedup removed | Capped | Admitted |
+|---|---|---|---|---|---|---|
+| `hr_policy` | 35 | 5 | 0 | 2 | 4 | 24 |
+| `ship_spares` | 27 | 0 | 0 | 7 | 0 | 20 |
+| `unseen_check` | 41 | 6 | 2 | 8 | 1 | 24 |
+| `single_pdf_check` | 36 | 3 | 0 | 2 | 7 | 24 |
 
 ---
 
@@ -69,7 +53,7 @@ flowchart TD
     E --> F
     F --> G["Eval Generator + Verbatim Fact Verifier (forgeai/evalgen.py)"]
     G --> H["Stratified Split: dev (60%) / holdout (40%)"]
-    H --> I["Judge Calibration (6 Planted Checks)"]
+    H --> I["Judge Calibration (24 Planted Checks across 6 Types)"]
     I --> J["Critic-Optimizer Loop (Max 3 Iters on dev)"]
     J --> K{"Dev Score Improved?"}
     K -->|Yes| L["Accept Patch & Save agent_iter_k.yaml"]
@@ -86,7 +70,7 @@ flowchart TD
 
 ### Prerequisites
 - Python **3.11+**
-- **Option A (Default â€” Local Ollama, zero API keys)**:
+- **Option A (Default -- Local Ollama, zero API keys)**:
   1. Install Ollama from [ollama.com](https://ollama.com/download).
   2. Pull two **different model families** (so the judge does not share weights/family with the generator):
      ```bash
@@ -133,24 +117,13 @@ streamlit run app.py
 
 ---
 
-## Real Run Results (Local Ollama: `qwen2.5:3b` Generator, `llama3.2:3b` Judge)
-
-All three runs below were executed unattended (`--non-interactive --max-iterations 3`) against local Ollama on the final codebase:
-
-| Run | Domain & Docs | Tools Attached | Groundability Guard | Eval Split (`dev`/`holdout`, Dropped) | Dev Score (Init -> Final) | Holdout Pass Rate | Holdout Grounding | Judge Calibration |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **`hr_policy`** | Shore HR (MD, TXT, PDF) | `[]` (0 tools; weather/CSV rejected) | 6 supported, **2 unsupported flagged** (`Cryptocurrency Salary`, `Stock Option Grants`) | 24 (`15`/`9`, 9 dropped) | `86.7% -> 86.7%` (Iters 1-3 reverted) | **88.9%** (8/9) | **100.0%** | **100.0%** (6/6) |
-| **`ship_spares`** | Marine Spares Procurement (CSV, 2 PDFs, DOCX) | `['csv_lookup', 'calculator', 'current_date']` | 7 supported, 3 unsupported flagged | 24 (`15`/`9`, 3 dropped) | `86.7% -> 86.7%` (Iter 1 accepted: grounding `86.7%->93.3%`, Iters 2-3 reverted) | **77.8%** (7/9) | **77.8%** | **100.0%** (6/6) |
-| **`unseen_check`** | Marine Robotics & AUV Lab (MD, CSV, TXT) | `['csv_lookup']` | 6 supported, 4 unsupported flagged | 20 (`12`/`8`, 17 dropped) | `75.0% -> 75.0%` (Iters 1-3 reverted) | **87.5%** (7/8) | **87.5%** | **100.0%** (6/6) |
-
----
-
 ## How the Judge Is Defended
 
-1. **Deterministic Checks First** ([`forgeai/judge.py`](forgeai/judge.py)): Refusal detection, cited source matching, fuzzy key-fact matching, and numeric grounding (significant numbers in the answer must exist in retrieved context or tool outputs) run before any LLM judge is invoked.
+1. **Deterministic Checks First** ([`forgeai/judge.py`](forgeai/judge.py)): Refusal detection, cited source matching, fuzzy key-fact matching, and numeric grounding (significant numbers in the answer must exist in retrieved context or tool outputs) run before any LLM judge is invoked. If all deterministic checks pass, the LLM judge is never called.
 2. **Self-Preference Defense**: [`forgeai/llm.py`](forgeai/llm.py) automatically selects a judge model from a **different model family** (`llama3.2:3b` vs `qwen2.5:3b`) and logs a warning if only one family is available.
 3. **Position & Verbosity Bias Defense**: Uses a pointwise binary rubric ([`prompts/judge_pointwise_v1.txt`](prompts/judge_pointwise_v1.txt)) instructing the judge to ignore response length and evaluate only factual grounding and rubric items.
-4. **Judge Calibration**: Every run grades 6 planted known-good and known-bad answers (`calibration.json`) and reports TP/TN/FP/FN accuracy.
+4. **Judge Calibration**: Every run grades 24 planted known-good and known-bad answers across 6 failure types (`calibration.json`) and reports TP/TN/FP/FN accuracy.
+5. **Contradiction Re-ask**: If the LLM judge verdict contradicts its own rationale, it is re-asked once with a `SELF-CONSISTENCY ALERT`.
 
 ---
 
@@ -158,24 +131,26 @@ All three runs below were executed unattended (`--non-interactive --max-iteratio
 
 | Requirement | Implementation | Tests | Evidence Artifact |
 | --- | --- | --- | --- |
-| **1. Intake Interviewer** (`--non-interactive` + interactive) | [`forgeai/intake.py`](forgeai/intake.py), [`prompts/intake_questions_v1.txt`](prompts/intake_questions_v1.txt), [`prompts/intake_requirements_v1.txt`](prompts/intake_requirements_v1.txt) | [`tests/test_e2e_smoke.py`](tests/test_e2e_smoke.py) | [`runs/hr_policy/requirements.json`](runs/hr_policy/requirements.json) |
+| **1. Intake Interviewer** (`--non-interactive` + interactive) | [`forgeai/intake.py`](forgeai/intake.py), [`prompts/intake_questions_v1.txt`](prompts/intake_questions_v1.txt) | [`tests/test_e2e_smoke.py`](tests/test_e2e_smoke.py) | [`runs/hr_policy/requirements.json`](runs/hr_policy/requirements.json) |
 | **2. Groundability Guard** | [`forgeai/groundability.py`](forgeai/groundability.py), [`prompts/groundability_topics_v1.txt`](prompts/groundability_topics_v1.txt) | [`tests/test_groundability.py`](tests/test_groundability.py) | [`runs/hr_policy/groundability.json`](runs/hr_policy/groundability.json) |
-| **3. Declarative Agent & Justified Tools** | [`forgeai/generator.py`](forgeai/generator.py), [`forgeai/tools/registry.py`](forgeai/tools/registry.py), [`forgeai/tools/registry.json`](forgeai/tools/registry.json) | [`tests/test_schemas.py`](tests/test_schemas.py), [`tests/test_tools.py`](tests/test_tools.py) | [`runs/hr_policy/agent.yaml`](runs/hr_policy/agent.yaml), [`runs/ship_spares/agent.yaml`](runs/ship_spares/agent.yaml) |
-| **4. Eval Generator & Verbatim Verifier** | [`forgeai/evalgen.py`](forgeai/evalgen.py), [`prompts/evalgen_cases_v1.txt`](prompts/evalgen_cases_v1.txt) | [`tests/test_evalgen.py`](tests/test_evalgen.py) | [`runs/hr_policy/evalset.json`](runs/hr_policy/evalset.json), [`runs/ship_spares/evalset.json`](runs/ship_spares/evalset.json) |
-| **5. Bias-Defended Calibrated Judge** | [`forgeai/judge.py`](forgeai/judge.py), [`prompts/judge_pointwise_v1.txt`](prompts/judge_pointwise_v1.txt) | [`tests/test_judge.py`](tests/test_judge.py) | [`runs/hr_policy/calibration.json`](runs/hr_policy/calibration.json), [`runs/ship_spares/holdout_scores.json`](runs/ship_spares/holdout_scores.json) |
-| **6. Critic-Optimizer Loop + Rollback** | [`forgeai/optimizer.py`](forgeai/optimizer.py) | [`tests/test_optimizer.py`](tests/test_optimizer.py) | [`runs/ship_spares/iterations.json`](runs/ship_spares/iterations.json), [`runs/ship_spares/agent_iter_1.yaml`](runs/ship_spares/agent_iter_1.yaml) |
-| **7. Honest Reporting** | [`forgeai/report.py`](forgeai/report.py) | [`tests/test_e2e_smoke.py`](tests/test_e2e_smoke.py) | [`runs/hr_policy/report.md`](runs/hr_policy/report.md), [`runs/ship_spares/report.md`](runs/ship_spares/report.md), [`runs/unseen_check/report.md`](runs/unseen_check/report.md) |
+| **3. Declarative Agent & Justified Tools** | [`forgeai/generator.py`](forgeai/generator.py), [`forgeai/tools/registry.py`](forgeai/tools/registry.py) | [`tests/test_schemas.py`](tests/test_schemas.py), [`tests/test_tools.py`](tests/test_tools.py) | [`runs/hr_policy/agent.yaml`](runs/hr_policy/agent.yaml), [`runs/ship_spares/agent.yaml`](runs/ship_spares/agent.yaml) |
+| **4. Eval Generator & Verbatim Verifier** | [`forgeai/evalgen.py`](forgeai/evalgen.py), [`prompts/evalgen_cases_v1.txt`](prompts/evalgen_cases_v1.txt) | [`tests/test_evalgen.py`](tests/test_evalgen.py) | [`runs/hr_policy/evalset.json`](runs/hr_policy/evalset.json) |
+| **5. Bias-Defended Calibrated Judge** | [`forgeai/judge.py`](forgeai/judge.py), [`prompts/judge_pointwise_v1.txt`](prompts/judge_pointwise_v1.txt) | [`tests/test_judge.py`](tests/test_judge.py) | [`runs/hr_policy/calibration.json`](runs/hr_policy/calibration.json) |
+| **6. Critic-Optimizer Loop + Rollback** | [`forgeai/optimizer.py`](forgeai/optimizer.py) | [`tests/test_optimizer.py`](tests/test_optimizer.py) | [`runs/hr_policy/iterations.json`](runs/hr_policy/iterations.json) |
+| **7. Honest Reporting** | [`forgeai/report.py`](forgeai/report.py) | [`tests/test_e2e_smoke.py`](tests/test_e2e_smoke.py) | [`runs/hr_policy/report.md`](runs/hr_policy/report.md), [`runs/ship_spares/report.md`](runs/ship_spares/report.md) |
 | **8. Generic Chat Runner & UI** | [`forgeai/runner.py`](forgeai/runner.py), [`forgeai/cli.py`](forgeai/cli.py), [`app.py`](app.py) | [`tests/test_e2e_smoke.py`](tests/test_e2e_smoke.py) | CLI `chat` + Streamlit `app.py` |
-| **9. Two Full Demos + 3rd Unseen Check** | [`samples/generate_samples.py`](samples/generate_samples.py), [`prompts/synth_hr_docs_v1.txt`](prompts/synth_hr_docs_v1.txt), [`prompts/synth_ship_spares_docs_v1.txt`](prompts/synth_ship_spares_docs_v1.txt) | [`tests/test_ingestion_retrieval.py`](tests/test_ingestion_retrieval.py) | [`runs/hr_policy/`](runs/hr_policy/), [`runs/ship_spares/`](runs/ship_spares/), [`runs/unseen_check/`](runs/unseen_check/) |
+| **9. Two Full Demos + 2 Unseen Checks** | [`samples/generate_samples.py`](samples/generate_samples.py) | [`tests/test_ingestion_retrieval.py`](tests/test_ingestion_retrieval.py) | [`runs/hr_policy/`](runs/hr_policy/), [`runs/ship_spares/`](runs/ship_spares/), [`runs/unseen_check/`](runs/unseen_check/), [`runs/single_pdf_check/`](runs/single_pdf_check/) |
 
 ---
 
 ## Known Limitations & Future Work
 
-- **Lexical Groundability & Retrieval**: Hybrid BM25 + TF-IDF retrieval is lexical/statistical; paraphrased terms (e.g. `"equipment rental"` vs `"daily_rate_usd"`) can still trigger false unsupported gaps in the groundability guard (`runs/unseen_check`) or miss synonymous chunks without dense embeddings.
-- **Small-Model Eval Quality**: Small 3B models occasionally mis-associate adjacent figures across clauses in generated evals (e.g., `ship_spares` `eval_009` pairing Pacific Valve with a Nordic discount question, or `unseen_check` generating out-of-scope traps on items that actually exist in CSV).
-- **Refusal vs. Grounded CSV Rows**: When a brief clause is conservatively flagged unsupported by Groundability Guard, the agent may still answer from retrieved CSV chunks rather than refusing, causing `out_of_scope` refusal failures (`ship_spares` holdout `50.0%` refusal accuracy).
-- **Future Work**: Add optional local dense embeddings (`nomic-embed-text` via Ollama), multi-hop query decomposition for cross-document synthesis, and hosted Streamlit Community Cloud deployment.
+- **Synthetic corpora**: All sample corpora were generated by the same system. Real-world document sets with inconsistent formatting, scanned PDFs, or domain-specific jargon will likely require tuning of chunking and groundability thresholds.
+- **Small holdout sets**: 8-10 holdout cases per run means 100% holdout scores carry wide confidence intervals. One wrong answer = -10 to -12 percentage points.
+- **Lexical retrieval only**: Hybrid BM25 + TF-IDF is lexical/statistical; dense paraphrases (e.g. "daily rate" vs "rental fee") can still cause false groundability gaps or retrieval misses without embeddings.
+- **Small-model instability**: 3B models occasionally mis-associate adjacent figures or refuse answerable questions. The deterministic refusal gate catches many cases but not all.
+- **Optimizer convergence**: On two of four runs the optimizer reverted all 3 patches (no improvement found within the patch budget). The root cause is a persistent prompt-defect failure type the current patch templates do not address.
+- **Future Work**: Dense embeddings (`nomic-embed-text` via Ollama), multi-hop query decomposition, hosted Streamlit Community Cloud deployment.
 
 ---
 
